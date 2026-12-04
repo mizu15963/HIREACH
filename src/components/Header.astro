@@ -1,26 +1,28 @@
 ---
-// ヘッダー（SP60 / PC88px）。PC はロゴの右に英字ナビ、SP は全画面メニュー
+// 共通ヘッダー: ロゴ（トップへ）／事業内容／事業者概要／お問い合わせ（強調ボタン）。SP はメニューに収納（仕様書 3章）
 import Logo from "@components/Logo.astro";
+import MailIcon from "@components/MailIcon.astro";
 import { NAV } from "@constants/index.ts";
 
 const current = Astro.url.pathname;
+const links = NAV.filter((item) => item.href !== "/contact/");
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur">
-  <div class="container-site flex h-[60px] items-center justify-between md:h-[88px]">
-    <a href="/" aria-label="TOPへ" class="shrink-0"><Logo /></a>
+<header class="sticky top-0 z-40 border-b border-line/60 bg-background">
+  <div class="container-site flex h-16 items-center justify-between md:h-20">
+    <a href="/" aria-label="HI reach トップへ" class="shrink-0"><Logo /></a>
 
     <nav aria-label="メインメニュー" class="hidden md:block">
-      <ul class="flex items-center gap-10 lg:gap-12">
+      <ul class="flex items-center gap-10">
         {
-          NAV.filter((item) => item.href !== "/contact/").map((item) => (
+          links.map((item) => (
             <li>
               <a
                 href={item.href}
                 aria-current={current.startsWith(item.href) ? "page" : undefined}
-                class="font-en text-[15px] tracking-[0.12em] text-foreground transition-colors hover:text-primary-hover aria-[current=page]:text-primary aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+                class="text-[15px] font-bold text-navy transition-colors hover:text-teal-strong aria-[current=page]:text-teal-strong"
               >
-                {item.en}
+                {item.label}
               </a>
             </li>
           ))
@@ -28,9 +30,10 @@ const current = Astro.url.pathname;
         <li>
           <a
             href="/contact/"
-            class="inline-block rounded-button bg-primary px-6 py-3 font-en text-[14px] tracking-[0.12em] text-on-primary transition-colors hover:bg-primary-hover"
+            aria-current={current.startsWith("/contact/") ? "page" : undefined}
+            class="inline-flex items-center gap-2 rounded-button bg-teal-strong px-6 py-2.5 text-[14px] font-bold text-on-teal transition-colors hover:bg-teal-hover"
           >
-            CONTACT
+            <MailIcon class="size-4" />お問い合わせ
           </a>
         </li>
       </ul>
@@ -44,40 +47,44 @@ const current = Astro.url.pathname;
       aria-expanded="false"
       aria-label="メニューを開く"
     >
-      <span class="flex w-6 flex-col gap-[7px]" aria-hidden="true">
-        <span class="h-px w-full bg-foreground"></span>
-        <span class="h-px w-full bg-foreground"></span>
-        <span class="h-px w-full bg-foreground"></span>
+      <span class="flex w-6 flex-col gap-[6px]" aria-hidden="true">
+        <span class="h-0.5 w-full rounded bg-navy"></span>
+        <span class="h-0.5 w-full rounded bg-navy"></span>
+        <span class="h-0.5 w-full rounded bg-navy"></span>
       </span>
     </button>
   </div>
 </header>
 
-{/* SP の全画面メニュー。header の backdrop-blur が fixed の基準を変えてしまうため、header の外に置く */}
-  <div id="sp-menu" class="fixed inset-0 z-50 hidden flex-col bg-primary text-on-primary md:hidden" role="dialog" aria-modal="true" aria-label="メニュー">
-    <div class="container-site flex h-[60px] items-center justify-between">
-      <a href="/" aria-label="TOPへ"><Logo inverse /></a>
-      <button type="button" id="menu-close" class="-mr-2 flex size-11 items-center justify-center" aria-label="メニューを閉じる">
-        <span class="relative block size-6" aria-hidden="true">
-          <span class="absolute top-1/2 left-0 h-px w-full rotate-45 bg-on-primary"></span>
-          <span class="absolute top-1/2 left-0 h-px w-full -rotate-45 bg-on-primary"></span>
-        </span>
-      </button>
-    </div>
-    <nav aria-label="メニュー" class="container-site mt-10">
-      <ul class="space-y-2">
-        {
-          NAV.map((item) => (
-            <li class="border-b border-on-primary/20">
-              <a href={item.href} class="flex items-baseline justify-between py-5">
-                <span class="font-en text-[28px] font-light tracking-[0.08em]">{item.en}</span>
-                <span class="text-[13px] text-on-primary/80">{item.ja}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+{/* SP のメニュー（全画面） */}
+<div id="sp-menu" class="fixed inset-0 z-50 hidden flex-col bg-background md:hidden" role="dialog" aria-modal="true" aria-label="メニュー">
+  <div class="container-site flex h-16 items-center justify-between border-b border-line/60">
+    <a href="/" aria-label="HI reach トップへ"><Logo /></a>
+    <button type="button" id="menu-close" class="-mr-2 flex size-11 items-center justify-center" aria-label="メニューを閉じる">
+      <span class="relative block size-6" aria-hidden="true">
+        <span class="absolute top-1/2 left-0 h-0.5 w-full rotate-45 rounded bg-navy"></span>
+        <span class="absolute top-1/2 left-0 h-0.5 w-full -rotate-45 rounded bg-navy"></span>
+      </span>
+    </button>
+  </div>
+  <nav aria-label="メニュー" class="container-site mt-6">
+    <ul>
+      <li class="border-b border-line"><a href="/" class="block py-5 text-lg font-bold">トップ</a></li>
+      {
+        links.map((item) => (
+          <li class="border-b border-line">
+            <a href={item.href} class="block py-5 text-lg font-bold">{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href="/contact/"
+      class="mt-8 flex items-center justify-center gap-2 rounded-button bg-teal-strong px-6 py-4 font-bold text-on-teal"
+    >
+      <MailIcon class="size-5" />お問い合わせ
+    </a>
+  </nav>
 </div>
 
 <script>

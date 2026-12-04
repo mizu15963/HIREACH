@@ -1,0 +1,12 @@
+---
+// ノートパソコンのアイコン（Webメディア事業のカードの飾り。読み上げない）
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+  <rect x="9" y="9" width="30" height="21" rx="2"></rect>
+  <path d="M4 36h40l-3 4H7z"></path>
+</svg>

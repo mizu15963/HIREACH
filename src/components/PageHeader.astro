@@ -1,21 +1,17 @@
 ---
-// 下層ページの見出し: 英字小見出し＋和文タイトル（28/48px）＋パンくず
+// 下層ページの見出し: 淡いティールの帯に「和文 / 英字」（仕様書 5〜7章）。斜めの飾りは Diagonals
+import SectionHeading from "@components/SectionHeading.astro";
+import Diagonals from "@components/Diagonals.astro";
 interface Props {
+  ja: string;
   en: string;
-  title: string;
 }
-const { en, title } = Astro.props;
+const { ja, en } = Astro.props;
 ---
 
-<div class="container-site pt-14 pb-12 md:pt-24 md:pb-20">
-  <nav aria-label="パンくずリスト" class="text-[12px] text-muted">
-    <ol class="flex flex-wrap items-center gap-2">
-      <li><a href="/" class="hover:text-primary">TOP</a></li>
-      <li aria-hidden="true">/</li>
-      <li aria-current="page">{title}</li>
-    </ol>
-  </nav>
-  <p class="mt-10 font-en text-[14px] tracking-[0.2em] text-primary md:mt-14 md:text-[16px]">{en}</p>
-  <h1 class="mt-3 text-[28px] leading-snug font-bold tracking-[0.04em] md:text-[48px]">{title}</h1>
-  <slot />
+<div class="relative overflow-hidden bg-tint">
+  <Diagonals variant="soft" />
+  <div class="container-site relative py-14 md:py-20">
+    <SectionHeading ja={ja} en={en} level="h1" />
+  </div>
 </div>

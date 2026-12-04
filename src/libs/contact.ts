@@ -11,25 +11,21 @@ import { CONTACT } from "@constants/index.ts";
 import { contactLabel, contactSelectOptions } from "@libs/schema.ts";
 
 export type ContactInput = {
+  category: string;
   company: string;
   name: string;
   email: string;
-  tel: string;
-  category: string;
   message: string;
-  agree: boolean;
 };
 
 export type ContactErrors = Partial<Record<keyof ContactInput | "form", string>>;
 
 export const emptyContact: ContactInput = {
+  category: "",
   company: "",
   name: "",
   email: "",
-  tel: "",
-  category: "",
   message: "",
-  agree: false,
 };
 
 // 4つの変数がそろっているか（そろうまでフォームは「準備中」と表示し、保存しない）
@@ -42,13 +38,11 @@ export const turnstileSiteKey = TURNSTILE_SITE_KEY ?? "";
 export const emailFormatMessage = `${contactLabel("email")}の形式が正しくありません。`;
 
 export const readContactForm = (form: FormData): ContactInput => ({
+  category: String(form.get("category") ?? ""),
   company: String(form.get("company") ?? "").trim(),
   name: String(form.get("name") ?? "").trim(),
   email: String(form.get("email") ?? "").trim(),
-  tel: String(form.get("tel") ?? "").trim(),
-  category: String(form.get("category") ?? ""),
   message: String(form.get("message") ?? "").trim(),
-  agree: form.get("agree") === "on",
 });
 
 // 入力のチェック。問題があれば項目ごとのエラー文を返す
@@ -57,20 +51,16 @@ export const validateContact = (input: ContactInput): ContactErrors => {
   const tooLong = (fieldId: keyof typeof CONTACT.maxLength) =>
     `${contactLabel(fieldId)}は${CONTACT.maxLength[fieldId]}文字以内で入力してください。`;
 
+  if (!contactSelectOptions("category").includes(input.category))
+    errors.category = `${contactLabel("category")}を選んでください。`;
   if (input.company.length > CONTACT.maxLength.company) errors.company = tooLong("company");
   if (!input.name) errors.name = `${contactLabel("name")}を入力してください。`;
   else if (input.name.length > CONTACT.maxLength.name) errors.name = tooLong("name");
   if (!input.email) errors.email = `${contactLabel("email")}を入力してください。`;
   else if (input.email.length > CONTACT.maxLength.email) errors.email = tooLong("email");
   else if (!new RegExp(CONTACT.emailPattern).test(input.email)) errors.email = emailFormatMessage;
-  if (input.tel.length > CONTACT.maxLength.tel) errors.tel = tooLong("tel");
-  else if (!new RegExp(CONTACT.telPattern).test(input.tel))
-    errors.tel = `${contactLabel("tel")}は数字とハイフンで入力してください。`;
-  if (!contactSelectOptions("category").includes(input.category))
-    errors.category = `${contactLabel("category")}を選んでください。`;
   if (!input.message) errors.message = `${contactLabel("message")}を入力してください。`;
   else if (input.message.length > CONTACT.maxLength.message) errors.message = tooLong("message");
-  if (!input.agree) errors.agree = "プライバシーポリシーへの同意が必要です。";
   return errors;
 };
 
@@ -99,12 +89,11 @@ export const saveContact = async (input: ContactInput) => {
     endpoint: CONTACT.endpoint,
     isDraft: true,
     content: {
+      // セレクトの値は配列で送る
+      category: [input.category],
       company: input.company,
       name: input.name,
       email: input.email,
-      tel: input.tel,
-      // セレクトの値は配列で送る
-      category: [input.category],
       message: input.message,
     },
   });

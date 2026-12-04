@@ -1,17 +1,16 @@
 ---
-// ロゴ。TODO(仕様): 正式なロゴが届いたら、この中身だけを画像（/images/logo.svg など）に差し替える
-import { SITE } from "@constants/index.ts";
-
+// HI reach のロゴ（クライアント支給の画像を余白カット・背景透過して書き出したもの。public/images/logo-header.webp）
+// 仕様書では「仮素材。正式ロゴは別途制作」。差し替えるときは画像だけを替える（描き直さない）
 interface Props {
-  // 濃紺の上に置くとき（フッター）は白
-  inverse?: boolean;
+  class?: string;
 }
-const { inverse = false } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
-<span class:list={["inline-flex flex-col leading-none", inverse ? "text-on-primary" : "text-primary"]}>
-  <span class="font-en text-[22px] font-semibold tracking-[0.12em] md:text-[26px]">HI-REACH</span>
-  <span class:list={["mt-1 text-[10px] tracking-[0.2em] md:text-[11px]", inverse ? "text-on-primary/80" : "text-muted"]}>
-    {SITE.title}
-  </span>
-</span>
+<img
+  src="/images/logo-header.webp"
+  alt="HI reach"
+  width="542"
+  height="96"
+  class:list={["h-8 w-auto md:h-10", className]}
+/>

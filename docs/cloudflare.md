@@ -4,7 +4,7 @@
 
 | 項目 | 値 |
 |---|---|
-| Worker 名 | `package.json` の `name`（今は `hireach-site`。違うとデプロイが失敗する） |
+| Worker 名 | `package.json` の `name`（今は `hireach`。違うとデプロイが失敗する） |
 | 本番ブランチ | `main` |
 | ビルドコマンド | `npm run build` |
 | デプロイコマンド | `npx wrangler deploy` |

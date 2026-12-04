@@ -2,39 +2,30 @@
 
 /*
   色・書体・角丸はここで一括管理する（docs/design.md）。
-  ページでは役割の色（bg-primary / text-foreground / bg-section / border-line / text-muted など）を使い、
+  ページでは役割の色（bg-navy / bg-teal / text-teal-strong / bg-tint / text-muted / border-line など）を使い、
   blue-900 などの色を直接書かない。
 */
 @theme {
-  /* 書体: 和文 Zen Kaku Gothic Antique、欧文（英字見出し・ナビ）Jost。読み込みは Layout.astro */
-  --font-sans: "Zen Kaku Gothic Antique", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-  --font-en: "Jost", "Zen Kaku Gothic Antique", sans-serif;
+  /* 書体: Noto Sans JP（仕様書 2章）。読み込みは Layout.astro */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
-  /* ブランドカラー（濃紺）。primary が 700 付近 */
-  --color-brand-50: #eef2f8;
-  --color-brand-100: #d5deec;
-  --color-brand-200: #aebfd9;
-  --color-brand-300: #7f99c0;
-  --color-brand-400: #5274a5;
-  --color-brand-500: #355a8b;
-  --color-brand-600: #1e3a66;
-  --color-brand-700: #0b2341;
-  --color-brand-800: #081a31;
-  --color-brand-900: #051122;
-
-  /* 役割ごとの色 */
+  /* 役割ごとの色（仕様書 2章の目安値） */
   --color-background: #ffffff; /* 基本背景 */
-  --color-foreground: #111111; /* 見出し・本文 */
-  --color-muted: #5b6470; /* 補足テキスト（白背景とのコントラスト比 5.9） */
-  --color-primary: #0b2341; /* アクセント（濃紺）。英字大見出し・主要ボタン・フッター・CONTACT 帯。SITE.themeColor と同じ値 */
-  --color-primary-hover: #1e3a66;
-  --color-on-primary: #ffffff; /* 濃紺の上の文字 */
-  --color-section: #f4f6f9; /* セクション背景・画像の仮置き */
-  --color-line: #d9dee5; /* 区切り線・枠線 */
+  --color-foreground: #10243d; /* 見出し・本文（ネイビー） */
+  --color-navy: #10243d; /* ネイビー。ロゴ・見出し */
+  --color-teal: #00a6ae; /* ティール。強調の文字（大きい見出し）・飾り・アイコン */
+  /* ティールの濃い版。白文字を載せるボタンと、小さいティールの文字に使う（白背景・白文字とのコントラスト比 4.5 以上） */
+  --color-teal-strong: #00777d;
+  --color-teal-hover: #005f64;
+  --color-tint: #eff9fa; /* 淡い背景（ページ見出し・セクション） */
+  --color-muted: #52606d; /* 補足テキスト */
+  --color-line: #d7e4e7; /* 区切り線・枠線 */
+  --color-on-teal: #ffffff;
+  --color-danger: #c0392b; /* 必須バッジ・エラー文 */
 
-  /* 角丸: 箱は rounded-box、ボタンは rounded-button、バッジだけ rounded-full */
-  --radius-box: 4px;
-  --radius-button: 2px;
+  /* 角丸: カードは rounded-box、ボタンは rounded-button、バッジは rounded-full */
+  --radius-box: 12px;
+  --radius-button: 9999px;
 }
 
 @layer base {
@@ -42,29 +33,27 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background font-sans text-[15px] leading-[1.9] text-foreground antialiased md:text-base;
-    font-feature-settings: "palt";
+    @apply bg-background font-sans text-base leading-[1.9] text-foreground antialiased;
   }
-  /* 枠線の既定色 */
   *,
   ::before,
   ::after {
     border-color: var(--color-line);
   }
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-teal-strong);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* コンテナ: 最大 1200px、左右の余白 SP20 / PC40 */
+  /* コンテナ: 内側の最大幅 1200px、左右の余白 SP20 / PC40 */
   .container-site {
     @apply mx-auto w-full max-w-[1280px] px-5 md:px-10;
   }
-  /* セクションの上下余白 SP80 / PC160 */
+  /* セクションの上下余白 */
   .section-y {
-    @apply py-20 md:py-40;
+    @apply py-16 md:py-28;
   }
 }
 

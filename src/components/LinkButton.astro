@@ -1,26 +1,26 @@
 ---
-// リンクのボタン（角丸 2px、14/15px）。variant: primary（濃紺）/ outline（白地に枠）/ inverse（濃紺の上の白枠）
+// リンクのボタン（角丸）。variant: primary（濃いティール地に白文字）/ outline（白地に枠）/ white（ティールの帯の上の白いボタン）
 interface Props {
   href: string;
-  variant?: "primary" | "outline" | "inverse";
+  variant?: "primary" | "outline" | "white";
   class?: string;
 }
 const { href, variant = "primary", class: className } = Astro.props;
 const styles = {
-  primary: "bg-primary text-on-primary hover:bg-primary-hover",
-  outline: "border border-primary text-primary hover:bg-primary hover:text-on-primary",
-  inverse: "border border-on-primary text-on-primary hover:bg-on-primary hover:text-primary",
+  primary: "bg-teal-strong text-on-teal hover:bg-teal-hover",
+  outline: "border-2 border-teal-strong bg-background text-teal-strong hover:bg-teal-strong hover:text-on-teal",
+  white: "bg-background text-navy hover:text-teal-strong",
 };
 ---
 
 <a
   href={href}
   class:list={[
-    "inline-flex min-h-12 min-w-[220px] items-center justify-between gap-6 rounded-button px-7 py-3.5 text-[14px] font-medium tracking-[0.08em] transition-colors md:text-[15px]",
+    "inline-flex min-h-12 items-center justify-center gap-3 rounded-button px-8 py-3 text-[15px] font-bold transition-colors",
     styles[variant],
     className,
   ]}
 >
   <slot />
-  <span aria-hidden="true" class="font-en">→</span>
+  <span aria-hidden="true">›</span>
 </a>
