@@ -9,7 +9,6 @@
 - [ ] 屋号・ブランド表記の確認（仕様書は「HI reach」＝ reach 小文字だが、支給ロゴは「HI Reach」表記）
 - [ ] 正式ロゴ（仕様書では HI reach のロゴは仮素材。届いたら `public/images/logo-header.webp`・`logo.png`・favicon を差し替え）
 - [ ] ポイフォの公開状況 → 公開したら `BUSINESSES.point.released` を true にし、`url` と説明を更新
-- [ ] ポイフォの特徴の説明文（見出しは仕様書どおり、説明文は仮）
 - [ ] デジタルギフトの実際の審査要件（個人事業者でよいか、プライバシーポリシーが要るか等）。不足があれば追加
 - [ ] 本番ドメイン → `astro.config.mjs` の `site`
 
@@ -17,6 +16,7 @@
 
 - [ ] キービジュアルの空・街並みの写真（今は `Diagonals` の中のグラデーションで仮置き）
 - [ ] Webメディア事業のイメージ写真（今は `ImagePlaceholder`）
+- [ ] ポイフォのサービス画像（今は `ImagePlaceholder`。特徴などの説明文は公開まで載せない）
 - [ ] OG 画像 `/images/og.png`（ロゴが確定してから作る）
 
 ## 準備（ユーザー・本人が行う）
