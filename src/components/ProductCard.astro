@@ -1,0 +1,20 @@
+---
+// 取り扱い商品のカード（外部サイトへのリンク）。PRODUCTS 定数の配列から並べる
+interface Props {
+  name: string;
+  description: string;
+  url: string;
+}
+const { name, description, url } = Astro.props;
+---
+
+<a
+  href={url}
+  target="_blank"
+  rel="noopener"
+  class="group block rounded-box border border-line p-6 transition-colors hover:border-primary md:p-8"
+>
+  <p class="text-[17px] font-bold md:text-[19px]">{name}</p>
+  <p class="mt-3 text-muted">{description}</p>
+  <p class="mt-5 font-en text-[13px] tracking-[0.12em] text-primary group-hover:underline">VIEW SITE ↗</p>
+</a>

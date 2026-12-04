@@ -1,0 +1,31 @@
+---
+// COMPANY: 会社概要の2列表（SP は縦積み）。中身は COMPANY 定数（仕様: docs/site.md）
+import Layout from "@layouts/Layout.astro";
+import PageHeader from "@components/PageHeader.astro";
+import ContactBand from "@components/ContactBand.astro";
+import { COMPANY } from "@constants/index.ts";
+import { breadcrumbStructuredData } from "@libs/structuredData.ts";
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const title = "会社概要";
+---
+
+<Layout
+  Meta={{ title, description: `${COMPANY.name}の会社概要です。` }}
+  structuredData={[breadcrumbStructuredData(site, [{ name: title, path: "/company/" }])]}
+>
+  <PageHeader en="COMPANY" title={title} />
+  <div class="container-site pb-20 md:pb-40">
+    <dl class="max-w-[960px] border-t border-line" data-reveal>
+      {
+        COMPANY.table.map((row) => (
+          <div class="grid gap-1 border-b border-line py-5 md:grid-cols-[220px_1fr] md:gap-8 md:py-7">
+            <dt class="text-[14px] font-bold text-primary md:text-[15px]">{row.label}</dt>
+            <dd class="whitespace-pre-line">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <ContactBand />
+</Layout>

@@ -1,0 +1,38 @@
+---
+// フッター（濃紺地）
+import Logo from "@components/Logo.astro";
+import { COMPANY, NAV, SITE } from "@constants/index.ts";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-primary text-on-primary">
+  <div class="container-site py-14 md:py-20">
+    <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+      <div>
+        <Logo inverse />
+        <p class="mt-6 text-[13px] leading-relaxed text-on-primary/80">
+          〒{COMPANY.postalCode}<br />{COMPANY.address}
+        </p>
+      </div>
+      <nav aria-label="フッターメニュー">
+        <ul class="grid grid-cols-2 gap-x-10 gap-y-4 md:flex md:gap-10">
+          {
+            NAV.map((item) => (
+              <li>
+                <a href={item.href} class="font-en text-[14px] tracking-[0.12em] hover:text-on-primary/70">
+                  {item.en}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/privacy-policy/" class="text-[13px] hover:text-on-primary/70">プライバシーポリシー</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <p class="mt-14 border-t border-on-primary/20 pt-6 font-en text-[12px] tracking-[0.08em] text-on-primary/70">
+      &copy; {year} {SITE.titleEn}
+    </p>
+  </div>
+</footer>

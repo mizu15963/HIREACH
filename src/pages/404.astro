@@ -1,0 +1,13 @@
+---
+import Layout from "@layouts/Layout.astro";
+import LinkButton from "@components/LinkButton.astro";
+---
+
+<Layout Meta={{ title: "ページが見つかりません", noindex: true }}>
+  <div class="container-site section-y text-center">
+    <p class="font-en text-[64px] leading-none font-light text-primary md:text-[120px]">404</p>
+    <h1 class="mt-6 text-[20px] font-bold md:text-[28px]">ページが見つかりません</h1>
+    <p class="mt-4 text-muted">お探しのページは移動または削除された可能性があります。</p>
+    <LinkButton href="/" class="mt-10">TOPへ戻る</LinkButton>
+  </div>
+</Layout>

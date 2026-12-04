@@ -1,0 +1,16 @@
+---
+// 画像の仮置き。TODO(仕様): 写真・イラストが届いたら <img>（WebP・幅1600/800 の srcset・1枚200KB以下）に差し替える
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = "IMAGE", class: className } = Astro.props;
+---
+
+<div
+  role="img"
+  aria-label="画像（準備中）"
+  class:list={["flex items-center justify-center rounded-box bg-section font-en text-[13px] tracking-[0.2em] text-muted", className]}
+>
+  {label}
+</div>

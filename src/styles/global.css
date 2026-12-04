@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+  色・書体・角丸はここで一括管理する（docs/design.md）。
+  ページでは役割の色（bg-primary / text-foreground / bg-section / border-line / text-muted など）を使い、
+  blue-900 などの色を直接書かない。
+*/
+@theme {
+  /* 書体: 和文 Zen Kaku Gothic Antique、欧文（英字見出し・ナビ）Jost。読み込みは Layout.astro */
+  --font-sans: "Zen Kaku Gothic Antique", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-en: "Jost", "Zen Kaku Gothic Antique", sans-serif;
+
+  /* ブランドカラー（濃紺）。primary が 700 付近 */
+  --color-brand-50: #eef2f8;
+  --color-brand-100: #d5deec;
+  --color-brand-200: #aebfd9;
+  --color-brand-300: #7f99c0;
+  --color-brand-400: #5274a5;
+  --color-brand-500: #355a8b;
+  --color-brand-600: #1e3a66;
+  --color-brand-700: #0b2341;
+  --color-brand-800: #081a31;
+  --color-brand-900: #051122;
+
+  /* 役割ごとの色 */
+  --color-background: #ffffff; /* 基本背景 */
+  --color-foreground: #111111; /* 見出し・本文 */
+  --color-muted: #5b6470; /* 補足テキスト（白背景とのコントラスト比 5.9） */
+  --color-primary: #0b2341; /* アクセント（濃紺）。英字大見出し・主要ボタン・フッター・CONTACT 帯。SITE.themeColor と同じ値 */
+  --color-primary-hover: #1e3a66;
+  --color-on-primary: #ffffff; /* 濃紺の上の文字 */
+  --color-section: #f4f6f9; /* セクション背景・画像の仮置き */
+  --color-line: #d9dee5; /* 区切り線・枠線 */
+
+  /* 角丸: 箱は rounded-box、ボタンは rounded-button、バッジだけ rounded-full */
+  --radius-box: 4px;
+  --radius-button: 2px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-[15px] leading-[1.9] text-foreground antialiased md:text-base;
+    font-feature-settings: "palt";
+  }
+  /* 枠線の既定色 */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* コンテナ: 最大 1200px、左右の余白 SP20 / PC40 */
+  .container-site {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-10;
+  }
+  /* セクションの上下余白 SP80 / PC160 */
+  .section-y {
+    @apply py-20 md:py-40;
+  }
+}
+
+/*
+  スクロールで要素をふわっと出す（data-reveal）。
+  JavaScript が動くときだけ隠す（html.js は Layout.astro で付ける）。動きを減らす設定の人には出さない
+*/
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

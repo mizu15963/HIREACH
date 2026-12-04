@@ -1,0 +1,104 @@
+---
+// ヘッダー（SP60 / PC88px）。PC はロゴの右に英字ナビ、SP は全画面メニュー
+import Logo from "@components/Logo.astro";
+import { NAV } from "@constants/index.ts";
+
+const current = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur">
+  <div class="container-site flex h-[60px] items-center justify-between md:h-[88px]">
+    <a href="/" aria-label="TOPへ" class="shrink-0"><Logo /></a>
+
+    <nav aria-label="メインメニュー" class="hidden md:block">
+      <ul class="flex items-center gap-10 lg:gap-12">
+        {
+          NAV.filter((item) => item.href !== "/contact/").map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current.startsWith(item.href) ? "page" : undefined}
+                class="font-en text-[15px] tracking-[0.12em] text-foreground transition-colors hover:text-primary-hover aria-[current=page]:text-primary aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+              >
+                {item.en}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/contact/"
+            class="inline-block rounded-button bg-primary px-6 py-3 font-en text-[14px] tracking-[0.12em] text-on-primary transition-colors hover:bg-primary-hover"
+          >
+            CONTACT
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      id="menu-open"
+      class="-mr-2 flex size-11 items-center justify-center md:hidden"
+      aria-controls="sp-menu"
+      aria-expanded="false"
+      aria-label="メニューを開く"
+    >
+      <span class="flex w-6 flex-col gap-[7px]" aria-hidden="true">
+        <span class="h-px w-full bg-foreground"></span>
+        <span class="h-px w-full bg-foreground"></span>
+        <span class="h-px w-full bg-foreground"></span>
+      </span>
+    </button>
+  </div>
+</header>
+
+{/* SP の全画面メニュー。header の backdrop-blur が fixed の基準を変えてしまうため、header の外に置く */}
+  <div id="sp-menu" class="fixed inset-0 z-50 hidden flex-col bg-primary text-on-primary md:hidden" role="dialog" aria-modal="true" aria-label="メニュー">
+    <div class="container-site flex h-[60px] items-center justify-between">
+      <a href="/" aria-label="TOPへ"><Logo inverse /></a>
+      <button type="button" id="menu-close" class="-mr-2 flex size-11 items-center justify-center" aria-label="メニューを閉じる">
+        <span class="relative block size-6" aria-hidden="true">
+          <span class="absolute top-1/2 left-0 h-px w-full rotate-45 bg-on-primary"></span>
+          <span class="absolute top-1/2 left-0 h-px w-full -rotate-45 bg-on-primary"></span>
+        </span>
+      </button>
+    </div>
+    <nav aria-label="メニュー" class="container-site mt-10">
+      <ul class="space-y-2">
+        {
+          NAV.map((item) => (
+            <li class="border-b border-on-primary/20">
+              <a href={item.href} class="flex items-baseline justify-between py-5">
+                <span class="font-en text-[28px] font-light tracking-[0.08em]">{item.en}</span>
+                <span class="text-[13px] text-on-primary/80">{item.ja}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+</div>
+
+<script>
+  const menu = document.getElementById("sp-menu");
+  const openButton = document.getElementById("menu-open");
+  const closeButton = document.getElementById("menu-close");
+  const setOpen = (open: boolean) => {
+    if (!menu || !openButton) return;
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+    openButton.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    (open ? closeButton : openButton)?.focus();
+  };
+  openButton?.addEventListener("click", () => setOpen(true));
+  closeButton?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu && !menu.classList.contains("hidden")) setOpen(false);
+  });
+  // PC 幅に広げたらメニューを閉じる
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>

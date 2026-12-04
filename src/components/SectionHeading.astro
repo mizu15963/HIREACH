@@ -1,0 +1,28 @@
+---
+// セクション見出し: 英字大見出し（Jost 300・濃紺 40/88px）＋和文見出し
+interface Props {
+  en: string;
+  ja: string;
+  // 英字を h2 にするか（既定は和文を h2 にし、英字は飾り）
+  level?: "h2" | "h3";
+  inverse?: boolean;
+  class?: string;
+}
+const { en, ja, level = "h2", inverse = false, class: className } = Astro.props;
+const Tag = level;
+---
+
+<div class={className} data-reveal>
+  <p
+    aria-hidden="true"
+    class:list={[
+      "font-en text-[40px] leading-none font-light tracking-[0.04em] md:text-[88px]",
+      inverse ? "text-on-primary" : "text-primary",
+    ]}
+  >
+    {en}
+  </p>
+  <Tag class:list={["mt-3 text-[15px] font-medium tracking-[0.08em] md:mt-5 md:text-[17px]", inverse ? "text-on-primary/85" : "text-foreground"]}>
+    {ja}
+  </Tag>
+</div>

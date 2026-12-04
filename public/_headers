@@ -1,0 +1,3 @@
+# workers.dev のアドレス（本番前の確認用・プレビュー）は検索エンジンに載せない。本番のドメインには付かない（docs/site.md）
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
