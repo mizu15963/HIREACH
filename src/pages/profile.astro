@@ -1,0 +1,24 @@
+---
+// 事業者概要: ページ見出し → 表 → 問い合わせ導線（仕様書 6章）。中身は PROFILE 定数
+import Layout from "@layouts/Layout.astro";
+import PageHeader from "@components/PageHeader.astro";
+import ContactBand from "@components/ContactBand.astro";
+import ProfileTable from "@components/ProfileTable.astro";
+import { breadcrumbStructuredData } from "@libs/structuredData.ts";
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const title = "事業者概要";
+---
+
+<Layout
+  Meta={{ title, description: "HI reach（エイチアイリーチ）の事業者概要です。" }}
+  structuredData={[breadcrumbStructuredData(site, [{ name: title, path: "/profile/" }])]}
+>
+  <PageHeader ja={title} en="PROFILE" />
+  <div class="container-site section-y">
+    <div class="mx-auto max-w-[800px]" data-reveal>
+      <ProfileTable />
+    </div>
+  </div>
+  <ContactBand />
+</Layout>

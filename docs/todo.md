@@ -2,29 +2,34 @@
 
 終わったものは消す。コード内の仮の値には `TODO(仕様)` の印がある（`grep -rn "TODO(仕様)" src astro.config.mjs`）。
 
-## クライアントからの情報待ち
+## 本人確認待ち（仕様書 8章「公開前確認」）
 
-- [ ] 事業内容（事業の数・名前・説明・支援領域）→ `SERVICES`
-- [ ] 取り扱いサービス・商品の有無 → `PRODUCTS`
-- [ ] 会社概要の各項目（設立・代表者・資本金・所在地・取引銀行など）→ `COMPANY`
-- [ ] 社名の正式表記・英字表記 → `SITE.title` / `SITE.titleEn`
-- [ ] キャッチコピー・ABOUT（ミッション・ビジョン・バリュー）の文章 → `index.astro` / `about.astro`
-- [ ] ロゴ（SVG 推奨）→ `Logo.astro`・`favicon.svg`・OG 画像（`/images/og.png`）・構造化データの `/images/logo.png`
-- [ ] 写真・イラスト → `ImagePlaceholder` を差し替え
+- [ ] 正式住所（郵便番号・番地・建物名）→ `PROFILE.table` の所在地。推測で書かない・仮の文字のまま公開しない
+- [ ] お問い合わせの受信先メールアドレス → microCMS の Webhook のメール通知に登録（コードには書かない）
+- [ ] 屋号・ブランド表記の確認（仕様書は「HI reach」＝ reach 小文字だが、支給ロゴは「HI Reach」表記）
+- [ ] 正式ロゴ（仕様書では HI reach のロゴは仮素材。届いたら `public/images/logo-header.webp`・`logo.png`・favicon を差し替え）
+- [ ] ポイフォの公開状況 → 公開したら `BUSINESSES.point.released` を true にし、`url` と説明を更新
+- [ ] ポイフォの特徴の説明文（見出しは仕様書どおり、説明文は仮）
+- [ ] デジタルギフトの実際の審査要件（個人事業者でよいか、プライバシーポリシーが要るか等）。不足があれば追加
 - [ ] 本番ドメイン → `astro.config.mjs` の `site`
-- [ ] お問い合わせの種別の選択肢と通知先メール、返信の運用、自動返信の要否 → `schema/contacts.json`
-- [ ] プライバシーポリシーの文面確認と制定日
-- [ ] 参考サイトの有無（あればレイアウトを寄せる）
-- [ ] 公開希望日
 
-## 準備（ユーザー・クライアントが行う）
+## 素材待ち
 
-- [ ] GitHub リポジトリの作成（クライアント）→ このフォルダを初回コミットとしてプッシュ
+- [ ] キービジュアルの空・街並みの写真（今は `Diagonals` の中のグラデーションで仮置き）
+- [ ] Webメディア事業のイメージ写真（今は `ImagePlaceholder`）
+- [ ] OG 画像 `/images/og.png`（ロゴが確定してから作る）
+
+## 準備（ユーザー・本人が行う）
+
 - [ ] microCMS のサービス・`contacts` API・API キー（POST のみ）・メール通知
 - [ ] Cloudflare アカウント・Workers Builds の接続・Turnstile・実行時の変数
-- [ ] GA4・Search Console
+- [ ] （使うなら）GA4・Search Console。GA4 を入れるならプライバシーポリシーの追加も検討
+
+## 公開前の確認（仕様書 8章）
+
+- [ ] PC・スマホ表示、各リンク、フォームの正常系・異常系、実際のメール受信、HTTPS
+- [ ] `SITE.noindex` を `false` にする
 
 ## 技術
 
 - [ ] `npm audit` で開発用ツール（wrangler / miniflare の依存の `ws`）に脆弱性の警告が出ている。サイトの配信には含まれない。上流の更新を待って `npm update` する
-- [ ] 公開前に `SITE.noindex` を `false` にする

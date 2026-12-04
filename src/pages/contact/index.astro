@@ -1,8 +1,10 @@
 ---
-// お問い合わせフォーム（仕様: docs/contact.md）
-// このページだけアクセス時に作る。送信はこのページ自身が受け取り、成功したら完了ページへ移動する
+// お問い合わせ: 見出し → 説明 → フォーム（仕様書 7章）
+// このページだけアクセス時に作る。送信はこのページ自身が受け取り、保存できたら同じページに ?sent=1 を付けて戻し、
+// 「お問い合わせを受け付けました。」を出す（確認ページ・完了ページは独立させない）
 import Layout from "@layouts/Layout.astro";
 import PageHeader from "@components/PageHeader.astro";
+import LinkButton from "@components/LinkButton.astro";
 import { CONTACT } from "@constants/index.ts";
 import { contactLabel, contactSelectOptions } from "@libs/schema.ts";
 import { breadcrumbStructuredData } from "@libs/structuredData.ts";
@@ -26,6 +28,8 @@ if (Astro.url.hostname.endsWith(".workers.dev")) {
   Astro.response.headers.set("X-Robots-Tag", "noindex");
 }
 
+const sentUrl = `/contact/?${CONTACT.sentParam}=1`;
+const sent = Astro.url.searchParams.get(CONTACT.sentParam) === "1";
 let input: ContactInput = { ...emptyContact };
 let errors: ContactErrors = {};
 
@@ -33,9 +37,9 @@ if (Astro.request.method === "POST" && contactAvailable) {
   const form = await Astro.request.formData();
   input = readContactForm(form);
 
-  // 人には見えない入力欄（website）に値が入っていたら自動送信とみなし、保存せず完了ページへ
+  // 人には見えない入力欄（website）に値が入っていたら自動送信とみなし、保存せず完了表示へ
   if (String(form.get("website") ?? "") !== "") {
-    return Astro.redirect("/contact/thanks/", 303);
+    return Astro.redirect(sentUrl, 303);
   }
 
   errors = validateContact(input);
@@ -47,7 +51,7 @@ if (Astro.request.method === "POST" && contactAvailable) {
     } else {
       try {
         await saveContact(input);
-        return Astro.redirect("/contact/thanks/", 303);
+        return Astro.redirect(sentUrl, 303);
       } catch (error) {
         console.error("[contact] お問い合わせの保存に失敗しました", error);
         errors.form = "送信に失敗しました。時間をおいて、もう一度お試しください。";
@@ -63,168 +67,161 @@ const title = "お問い合わせ";
 
 // 入力欄の共通の見た目（スマホで拡大されないよう文字は 16px）
 const fieldClass =
-  "mt-2 block w-full rounded-box border bg-background px-4 py-3 text-base focus:border-primary focus:outline-2 focus:outline-primary/30";
-const badge = "rounded-button bg-primary px-2 py-0.5 text-[11px] font-medium leading-normal text-on-primary";
-const optionalBadge = "rounded-button border border-line px-2 py-0.5 text-[11px] font-medium leading-normal text-muted";
-const errorClass = "mt-1.5 text-sm font-medium text-primary";
+  "mt-2 block w-full rounded-lg border bg-background px-4 py-3 text-base placeholder:text-muted/70 focus:border-teal-strong focus:outline-2 focus:outline-teal/30";
+const requiredBadge = "rounded bg-danger px-1.5 py-0.5 text-[11px] font-bold leading-none text-white";
+const optionalBadge = "rounded border border-line px-1.5 py-0.5 text-[11px] font-bold leading-none text-muted";
+const errorClass = "mt-1.5 text-sm font-bold text-danger";
 
-// 1行入力欄の定義（会社名・お名前・メール・電話）
+// 1行入力欄（会社名・団体名／お名前／メールアドレス）
 const textFields = [
-  { id: "company", type: "text", required: false, autocomplete: "organization" },
-  { id: "name", type: "text", required: true, autocomplete: "name" },
-  { id: "email", type: "email", required: true, autocomplete: "email" },
-  { id: "tel", type: "tel", required: false, autocomplete: "tel" },
+  { id: "company", type: "text", required: false, autocomplete: "organization", placeholder: "例：株式会社〇〇" },
+  { id: "name", type: "text", required: true, autocomplete: "name", placeholder: "例：山田 太郎" },
+  { id: "email", type: "email", required: true, autocomplete: "email", placeholder: "例：info@example.com" },
 ] as const;
 ---
 
 <Layout
-  Meta={{ title, description: "株式会社エイチアイリーチへのお問い合わせはこちらから。" }}
+  Meta={{ title, description: "HI reach（エイチアイリーチ）へのお問い合わせはこちらから。", noindex: sent }}
   structuredData={[breadcrumbStructuredData(site, [{ name: title, path: "/contact/" }])]}
 >
-  <PageHeader en="CONTACT" title={title}>
-    <p class="mt-6 max-w-[640px]">
-      営業代行・営業支援に関するご相談やお見積りのご依頼は、以下のフォームからお送りください。内容を確認のうえ、担当者よりご連絡いたします。（仮の文言）
-    </p>
-  </PageHeader>
+  <PageHeader ja={title} en="CONTACT" />
 
-  <div class="container-site pb-20 md:pb-40">
-    <div class="max-w-[800px]">
+  <div class="container-site section-y">
+    <div class="mx-auto max-w-[760px]">
       {
-        !contactAvailable ? (
-          <p class="border-l-2 border-primary pl-4">
+        sent ? (
+          <div class="rounded-box border border-teal bg-tint px-6 py-10 text-center md:py-14" role="status">
+            <p class="text-[20px] font-bold md:text-[24px]">お問い合わせを受け付けました。</p>
+            <p class="mt-4 text-[15px] text-muted">
+              お問い合わせいただき、ありがとうございます。内容を確認のうえ、ご入力のメールアドレスへご連絡いたします。
+            </p>
+            <LinkButton href="/" class="mt-8">トップへ戻る</LinkButton>
+          </div>
+        ) : !contactAvailable ? (
+          <p class="rounded-box bg-tint px-6 py-6 text-center">
             お問い合わせフォームは現在準備中です。準備ができ次第、このページから送信できるようになります。
           </p>
         ) : (
-          <form id="contact-form" method="post" class="space-y-8" novalidate>
-            {errors.form && (
-              <p class="rounded-box border border-primary px-4 py-3 text-sm font-bold text-primary" role="alert">
-                {errors.form}
-              </p>
-            )}
+          <>
+            <p class="text-center">お問い合わせ・ご相談は、下記のフォームよりご連絡ください。</p>
+            <form id="contact-form" method="post" class="mt-10 space-y-8" novalidate>
+              {errors.form && (
+                <p class="rounded-lg border border-danger px-4 py-3 text-sm font-bold text-danger" role="alert">
+                  {errors.form}
+                </p>
+              )}
 
-            {/* 自動送信よけ（人には見えない入力欄。値が入っていたら保存しない） */}
-            <div class="hidden" aria-hidden="true">
-              <label>
-                website
-                <input type="text" name="website" tabindex="-1" autocomplete="off" />
-              </label>
-            </div>
-
-            {textFields.map((field) => (
-              <div>
-                <label for={`contact-${field.id}`} class="flex items-center gap-3 font-bold">
-                  {contactLabel(field.id)}
-                  <span class={field.required ? badge : optionalBadge}>{field.required ? "必須" : "任意"}</span>
+              {/* 自動送信よけ（人には見えない入力欄。値が入っていたら保存しない） */}
+              <div class="hidden" aria-hidden="true">
+                <label>
+                  website
+                  <input type="text" name="website" tabindex="-1" autocomplete="off" />
                 </label>
-                <input
-                  id={`contact-${field.id}`}
-                  type={field.type}
-                  name={field.id}
-                  value={input[field.id]}
-                  maxlength={CONTACT.maxLength[field.id]}
-                  autocomplete={field.autocomplete}
-                  inputmode={field.type === "email" ? "email" : field.type === "tel" ? "tel" : undefined}
-                  required={field.required}
-                  data-pattern={field.id === "email" ? CONTACT.emailPattern : undefined}
-                  aria-invalid={errors[field.id] ? "true" : undefined}
-                  aria-describedby={`contact-${field.id}-error`}
-                  class:list={[fieldClass, errors[field.id] ? "border-primary" : "border-line"]}
-                />
-                <p
-                  id={`contact-${field.id}-error`}
-                  class={errorClass}
-                  data-format-message={field.id === "email" ? emailFormatMessage : undefined}
-                  hidden={!errors[field.id]}
+              </div>
+
+              <fieldset aria-describedby={errors.category ? "contact-category-error" : undefined}>
+                <legend class="flex items-center gap-2 font-bold">
+                  {contactLabel("category")}
+                  <span class={requiredBadge}>必須</span>
+                </legend>
+                <div class="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap">
+                  {categories.map((category) => (
+                    <label class="flex min-h-11 cursor-pointer items-center gap-2">
+                      <input
+                        type="radio"
+                        name="category"
+                        value={category}
+                        checked={input.category === category}
+                        required
+                        class="size-5 accent-teal-strong"
+                      />
+                      {category}
+                    </label>
+                  ))}
+                </div>
+                {errors.category && <p id="contact-category-error" class={errorClass}>{errors.category}</p>}
+              </fieldset>
+
+              {textFields.map((field) => (
+                <div>
+                  <label for={`contact-${field.id}`} class="flex items-center gap-2 font-bold">
+                    {contactLabel(field.id)}
+                    <span class={field.required ? requiredBadge : optionalBadge}>{field.required ? "必須" : "任意"}</span>
+                  </label>
+                  <input
+                    id={`contact-${field.id}`}
+                    type={field.type}
+                    name={field.id}
+                    value={input[field.id]}
+                    placeholder={field.placeholder}
+                    maxlength={CONTACT.maxLength[field.id]}
+                    autocomplete={field.autocomplete}
+                    inputmode={field.type === "email" ? "email" : undefined}
+                    required={field.required}
+                    data-pattern={field.id === "email" ? CONTACT.emailPattern : undefined}
+                    aria-invalid={errors[field.id] ? "true" : undefined}
+                    aria-describedby={`contact-${field.id}-error`}
+                    class:list={[fieldClass, errors[field.id] ? "border-danger" : "border-line"]}
+                  />
+                  <p
+                    id={`contact-${field.id}-error`}
+                    class={errorClass}
+                    data-format-message={field.id === "email" ? emailFormatMessage : undefined}
+                    hidden={!errors[field.id]}
+                  >
+                    {errors[field.id]}
+                  </p>
+                </div>
+              ))}
+
+              <div>
+                <label for="contact-message" class="flex items-center gap-2 font-bold">
+                  {contactLabel("message")}
+                  <span class={requiredBadge}>必須</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="8"
+                  placeholder="ご質問・ご相談の内容をご入力ください。"
+                  maxlength={CONTACT.maxLength.message}
+                  required
+                  aria-invalid={errors.message ? "true" : undefined}
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  class:list={[fieldClass, "leading-relaxed", errors.message ? "border-danger" : "border-line"]}
+                >{input.message}</textarea>
+                {errors.message && <p id="contact-message-error" class={errorClass}>{errors.message}</p>}
+              </div>
+
+              {/* 個人情報の扱い（仕様書 7章。実際の取扱いと一致させる） */}
+              <p class="rounded-lg bg-tint px-4 py-3 text-[14px] leading-relaxed">
+                ご入力いただいた個人情報は、お問い合わせへの回答および関連するご連絡のために使用します。
+              </p>
+
+              {/* Turnstile（自動送信よけ）。多くの場合は操作不要で自動的に確認される */}
+              <div
+                class="cf-turnstile flex justify-center"
+                data-sitekey={turnstileSiteKey}
+                data-language="ja"
+                data-callback="onContactTurnstile"
+                data-expired-callback="onContactTurnstileExpired"
+                data-error-callback="onContactTurnstileExpired"
+              />
+
+              <div class="text-center">
+                <button
+                  id="contact-submit"
+                  type="submit"
+                  class="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-button bg-teal-strong px-14 py-3.5 text-[16px] font-bold text-on-teal transition-colors hover:bg-teal-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted sm:w-auto"
                 >
-                  {errors[field.id]}
+                  送信する
+                </button>
+                <p id="contact-submit-hint" class="mt-2 text-xs text-muted" hidden>
+                  必須項目をすべて正しく入力すると送信できます。
                 </p>
               </div>
-            ))}
-
-            <fieldset aria-describedby={errors.category ? "contact-category-error" : undefined}>
-              <legend class="flex items-center gap-3 font-bold">
-                {contactLabel("category")}
-                <span class={badge}>必須</span>
-              </legend>
-              <div class="mt-2 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-8">
-                {categories.map((category) => (
-                  <label class="flex min-h-11 cursor-pointer items-center gap-2">
-                    <input
-                      type="radio"
-                      name="category"
-                      value={category}
-                      checked={input.category === category}
-                      required
-                      class="size-5 accent-primary"
-                    />
-                    {category}
-                  </label>
-                ))}
-              </div>
-              {errors.category && <p id="contact-category-error" class={errorClass}>{errors.category}</p>}
-            </fieldset>
-
-            <div>
-              <label for="contact-message" class="flex items-center gap-3 font-bold">
-                {contactLabel("message")}
-                <span class={badge}>必須</span>
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="8"
-                maxlength={CONTACT.maxLength.message}
-                required
-                aria-invalid={errors.message ? "true" : undefined}
-                aria-describedby={errors.message ? "contact-message-error" : undefined}
-                class:list={[fieldClass, "leading-relaxed", errors.message ? "border-primary" : "border-line"]}
-              >{input.message}</textarea>
-              {errors.message && <p id="contact-message-error" class={errorClass}>{errors.message}</p>}
-            </div>
-
-            <div class="border-t border-line pt-6">
-              <label class="flex min-h-11 cursor-pointer items-center gap-3">
-                <input
-                  type="checkbox"
-                  name="agree"
-                  checked={input.agree}
-                  required
-                  aria-describedby={errors.agree ? "contact-agree-error" : undefined}
-                  class="size-5 shrink-0 accent-primary"
-                />
-                <span>
-                  <a href="/privacy-policy/" target="_blank" rel="noopener" class="text-primary underline underline-offset-4">
-                    プライバシーポリシー
-                  </a>
-                  に同意する
-                </span>
-              </label>
-              {errors.agree && <p id="contact-agree-error" class={errorClass}>{errors.agree}</p>}
-            </div>
-
-            {/* Turnstile（自動送信よけ）。多くの場合は操作不要で自動的に確認される */}
-            <div
-              class="cf-turnstile"
-              data-sitekey={turnstileSiteKey}
-              data-language="ja"
-              data-callback="onContactTurnstile"
-              data-expired-callback="onContactTurnstileExpired"
-              data-error-callback="onContactTurnstileExpired"
-            />
-
-            <div>
-              <button
-                id="contact-submit"
-                type="submit"
-                class="min-h-12 w-full rounded-button bg-primary px-12 py-3.5 text-[15px] font-medium tracking-[0.08em] text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted sm:w-auto"
-              >
-                送信する
-              </button>
-              <p id="contact-submit-hint" class="mt-2 text-xs text-muted" hidden>
-                必須項目をすべて正しく入力し、プライバシーポリシーに同意すると送信できます。
-              </p>
-            </div>
-          </form>
+            </form>
+          </>
         )
       }
     </div>
@@ -232,7 +229,7 @@ const textFields = [
 </Layout>
 
 {
-  contactAvailable && (
+  contactAvailable && !sent && (
     <>
       {/* Turnstile の通常の表示は幅 300px で、360px 未満の画面ではみ出すため compact にする */}
       <script is:inline>
@@ -241,7 +238,7 @@ const textFields = [
         }
       </script>
       {/*
-        送信ボタンは、必須項目・メール形式・同意・Turnstile がそろうまで押せない（使う人のための補助）。
+        送信ボタンは、必須項目・メール形式・Turnstile がそろうまで押せない（使う人のための補助）。
         押した後は「送信中…」にして二重送信を防ぐ。不正対策はサーバー側（入力チェックと Turnstile）で行う
       */}
       <script is:inline>
@@ -261,7 +258,7 @@ const textFields = [
             if (show) emailError.textContent = emailError.dataset.formatMessage;
             emailError.hidden = !show;
             email.setAttribute("aria-invalid", show ? "true" : "false");
-            email.classList.toggle("border-primary", show);
+            email.classList.toggle("border-danger", show);
             email.classList.toggle("border-line", !show);
           };
           email.addEventListener("blur", () => showEmailError(email.value.trim() !== "" && !emailValid()));
@@ -271,8 +268,7 @@ const textFields = [
           const filled = () =>
             ["name", "email", "message"].every((name) => form.elements[name].value.trim() !== "") &&
             emailValid() &&
-            form.querySelector('input[name="category"]:checked') !== null &&
-            form.elements.agree.checked;
+            form.querySelector('input[name="category"]:checked') !== null;
           const update = () => {
             const ready = filled() && verified && !sending;
             button.disabled = !ready;

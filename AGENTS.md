@@ -11,11 +11,15 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 
 ## このサイトの前提
 
-- 株式会社エイチアイリーチ（営業代行・営業支援を想定）のコーポレートサイト。新規構築で、旧サイトからの移行はない。
+- 個人事業「エイチアイリーチ」（ブランド表記 **HI reach**、reach は小文字）の公式サイト。新規構築で、旧サイトからの移行はない。
+- 文言・掲載値・ページ構成の正は、クライアントの「HI reach 事業者サイト実装仕様書」（2026-12-04 版。リポジトリには入れず、プロジェクトの共有フォルダに保管）。要点は `docs/site.md`。参考の一枚画像はレイアウトの参考で、文言・事業の状態・ナビは仕様書を優先する。
+- 個人事業なので、法人格・法人番号・設立日などは載せない。
 - 構成は Astro ＋ `@astrojs/cloudflare` ＋ Tailwind CSS 4。Cloudflare **Workers Builds** でビルド・配信する（Pages・GitHub Actions は使わない）。`main` にプッシュすると本番にデプロイされる。
 - ページの本文はページファイルに直接書く。microCMS は **お問い合わせの保存（`contacts`）だけ** に使う。記事・カテゴリの API は作らない。
-- ページは TOP / ABOUT / SERVICE / COMPANY / CONTACT / プライバシーポリシー / 404。お問い合わせ（`/contact/`）だけアクセス時に作り、ほかはすべてビルド時に作る。URL の末尾には `/` を付ける。
-- 事業内容・会社概要・文章の多くはクライアントからの情報待ちで、**`TODO(仕様)` の印を付けた仮の値** になっている。決まったら差し替え、`docs/todo.md` からも消す。仮の値を勝手に「それらしい本物」に書き換えない。
+- ページは **4 ページだけ**: トップ `/`・事業内容 `/business/`・事業者概要 `/profile/`・お問い合わせ `/contact/`（＋404）。理念・プライバシーポリシー・採用・お知らせなどの独立ページは初期範囲外なので、勝手に足さない。
+- お問い合わせ（`/contact/`）だけアクセス時に作り、ほかはすべてビルド時に作る。送信完了は同じページ（`/contact/?sent=1`）で表示し、完了ページは作らない。URL の末尾には `/` を付ける。
+- 本人確認待ちの値（正式住所・ポイフォの公開状況など）は **`TODO(仕様)` の印を付けた仮の値**。決まったら差し替え、`docs/todo.md` からも消す。住所などを推測で書かない。仮の文字のまま公開しない（`SITE.noindex` を true のままにしておく）。
+- **このリポジトリは public。** 秘密の値・クライアントの内部資料（仕様書など）・未公開の個人情報をコミットしない。
 
 ## コマンド
 
@@ -29,11 +33,11 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 ## 定数の置き場所ルール
 
 - 定数ファイルは `src/constants/index.ts` の1つだけ。新しい定数ファイルを作らない。
-- 定数は機能ごとのオブジェクト（`SITE`・`NAV`・`COMPANY`・`SERVICES`・`PRODUCTS`・`CONTACT`・`ANALYTICS`）にまとめ、`@constants/index.ts` から import する。
+- 定数は機能ごとのオブジェクト（`SITE`・`NAV`・`BUSINESSES`・`PROFILE`・`CONTACT`・`ANALYTICS`）にまとめ、`@constants/index.ts` から import する。
 
 | 値の種類 | 置き場所 |
 |---|---|
-| 秘密ではなく、環境で変わらない値（社名・会社概要・事業一覧など） | `src/constants/index.ts` |
+| 秘密ではなく、環境で変わらない値（屋号・事業者概要・事業内容など） | `src/constants/index.ts` |
 | 秘密の値・環境ごとに変わる値（API キー・Turnstile キー） | `.env`・`.dev.vars`（コミットしない）と Cloudflare の変数。`astro:env` で読む |
 | お問い合わせの内容 | microCMS の `contacts` |
 | ページの本文 | 各ページファイル |
@@ -45,15 +49,18 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 
 - `main` = 本番。作業は `<種類>/<範囲>-<内容>` のブランチで行い、PR を作る（例 `feature/contact-form`、`fix/layout-header-menu`）。
   - 種類: feature・fix・hotfix・refactor・docs・chore・release
-  - 範囲: top・about・service・company・contact・layout・design・seo・infra など
+  - 範囲: top・business・profile・contact・layout・design・seo・infra など
 - `main` へのマージ・プッシュは **毎回ユーザーに確認してから**。DNS の変更・Cloudflare や microCMS のアカウント操作・キーの入力はユーザーが行う。
 
 ## 色・形・書体のルール（詳細は `docs/design.md`）
 
-- 方針: 白ベース・文字は黒・アクセントは濃紺 1 色。グラデーションと影は使わない。
-- 色は `src/styles/global.css` の `@theme` で一括管理する。ページでは役割の色（`bg-primary`・`text-foreground`・`text-muted`・`bg-section`・`border-line`・`text-on-primary`）を使い、`blue-900` などを直接書かない。
-- 角丸は箱が `rounded-box`（4px）、ボタンが `rounded-button`（2px）。
-- 書体は和文 `font-sans`（Zen Kaku Gothic Antique）、英字見出し・ナビは `font-en`（Jost）。
+- 方針: 白基調・ティールブルー・ネイビー・斜めのグラフィック・空の写真・広い余白（仕様書 2章）。
+- 色は `src/styles/global.css` の `@theme` で一括管理する。ページでは役割の色（`text-navy`・`text-teal`・`bg-teal-strong`・`bg-tint`・`text-muted`・`border-line`・`text-danger`）を使い、`cyan-600` などを直接書かない。
+- 白文字を載せる面と小さいティールの文字は `teal-strong`（コントラスト確保）。`teal`（#00A6AE）は大きな見出しの強調・アイコン・飾りに使う。
+- 角丸はカードが `rounded-box`、ボタンが `rounded-button`（丸いボタン）、バッジは `rounded-full`。
+- 書体は Noto Sans JP（`font-sans`）。
+- 斜めの飾りは `Diagonals.astro`（CSS で描く）。参考画像の文字を画像に焼き込まず HTML で書く。
+- ロゴは `public/images/` の書き出し済み画像（HI reach は `logo-header.webp`、ポイフォは `poifo-logo.webp`）を使い、描き直さない。
 - 見た目を変えたら、同じコミットで `docs/design.md` も更新する。
 
 ## スマホ表示を優先する
@@ -73,5 +80,5 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 
 ## 検索エンジン対策の注意
 
-- `SITE.noindex` は公開前の今は `true`（全ページ noindex）。**本番ドメインに切り替える前に `false` にする**。
+- `SITE.noindex` は公開前の今は `true`（全ページ noindex）。**正式住所などの本人確認が済み、本番ドメインに切り替える前に `false` にする**。
 - workers.dev とプレビューのビルドは、`SITE.noindex` とは別に自動で noindex になる（`docs/site.md` の「プレビュー」）。

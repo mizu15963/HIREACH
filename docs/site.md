@@ -1,38 +1,48 @@
 # サイトの仕様
 
-## ページ
+文言・掲載値・ページ構成の正は、クライアントの「HI reach 事業者サイト実装仕様書」（2026-12-04 版。リポジトリが public のため、仕様書と参考画像はリポジトリに入れずプロジェクトの共有フォルダに保管）。このファイルは実装に関わる要点のまとめ。
 
-| URL | ページ | ファイル | 作り方 |
-|---|---|---|---|
-| `/` | TOP（メインビジュアル → ABOUT US → OUR BUSINESS → CONTACT 帯） | `src/pages/index.astro` | ビルド時 |
-| `/about/` | 私たちについて（英字小見出し＋和文タイトル → 横長画像 → 見出し＋本文） | `src/pages/about.astro` | ビルド時 |
-| `/service/` | 事業内容（番号付き大ブロック・支援領域リスト・取り扱いサービス） | `src/pages/service.astro` | ビルド時 |
-| `/company/` | 会社概要（2列表。SP は縦積み） | `src/pages/company.astro` | ビルド時 |
-| `/contact/` | お問い合わせフォーム | `src/pages/contact/index.astro` | **アクセス時** |
-| `/contact/thanks/` | 送信完了（noindex・サイトマップ外） | `src/pages/contact/thanks.astro` | ビルド時 |
-| `/privacy-policy/` | プライバシーポリシー | `src/pages/privacy-policy.astro` | ビルド時 |
-| 404 | ページが見つかりません | `src/pages/404.astro` | ビルド時 |
+## 前提（仕様書 1章）
 
-- URL の末尾は `/`（`trailingSlash: "always"`）。
-- 事業の数・内容は `SERVICES`、取り扱いサービスは `PRODUCTS`、会社概要の表は `COMPANY.table`（すべて `src/constants/index.ts`）。配列を増減するとページも増減する。`PRODUCTS` が空のあいだは欄を出さない。
+- 屋号: エイチアイリーチ。ブランド表記: **HI reach**（reach は小文字）。
+- 個人事業主の公式サイト。法人格・法人番号・設立日などは載せない。
+- デジタルギフトの審査・取引先からの問い合わせに対応するための最小構成。
+- ポイフォ（POIFO）は開発状況に合わせて紹介する（公開までは「サービス準備中」、未公開の URL にリンクしない）。将来、法人に移したら運営者情報を更新する。
+
+## ページ（仕様書 3章。4 ページだけ）
+
+| URL | ページ | ファイル | 中身 | 作り方 |
+|---|---|---|---|---|
+| `/` | トップ | `src/pages/index.astro` | キービジュアル（ブランドメッセージ）→ 事業内容カード2枚 → 事業者概要の抜粋 → お問い合わせ帯 | ビルド時 |
+| `/business/` | 事業内容 | `src/pages/business.astro` | ページ見出し → Webメディア事業 → ポイントサービス事業（ポイフォ）→ お問い合わせ帯 | ビルド時 |
+| `/profile/` | 事業者概要 | `src/pages/profile.astro` | ページ見出し → 表 → お問い合わせ帯 | ビルド時 |
+| `/contact/` | お問い合わせ | `src/pages/contact/index.astro` | 見出し → 説明 → フォーム。送信完了も同じページ（`?sent=1`） | **アクセス時** |
+| 404 | ページが見つかりません | `src/pages/404.astro` | | ビルド時 |
+
+- 共通ヘッダー: ロゴ（トップへ）／事業内容／事業者概要／お問い合わせ（強調ボタン）。スマホはメニューに収納。
+- 共通フッター: 同じリンク（＋トップ）と「© HI reach. All Rights Reserved.」。
+- 理念の独立ページ・プライバシーポリシー・採用・IR・お知らせ・会員機能は初期範囲外。
+- トップのキービジュアルには「企業理念」のラベルを使わない（小さく「私たちについて」）。
+- 事業内容は `BUSINESSES`、事業者概要の表は `PROFILE.table`（`excerpt: true` の行がトップの抜粋）。どちらも `src/constants/index.ts`。
+- ポイフォの公開状況は `BUSINESSES.point.released`。false のあいだは「サービス準備中」を表示し、リンクを出さない。
 
 ## head・SEO
 
-- `<title>`: TOP はサイト名だけ、下層は「ページ名 | サイト名」。
-- canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`）を指す。OG 画像は `/images/og.png`（未作成。`docs/todo.md`）。
-- 構造化データ: TOP に WebSite と Organization、下層に BreadcrumbList（`src/libs/structuredData.ts`）。
+- `<title>`: トップは「HI reach（エイチアイリーチ）」だけ、下層は「ページ名 | HI reach（エイチアイリーチ）」。
+- canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`。今は仮の `www.example.com`）。OG 画像は `/images/og.png`（未作成。`docs/todo.md`）。
+- 構造化データ: トップに WebSite と Organization（住所は入れない）、下層に BreadcrumbList（`src/libs/structuredData.ts`）。
 
 ## プレビュー（検索に載せない仕組み）
 
 1. `WORKERS_CI_BRANCH`（Cloudflare がビルド時に入れる）が `main` 以外なら、全ページ `noindex, nofollow`（`src/libs/env.ts`）。
 2. 同じ条件で `robots.txt` を `Disallow: /`。本番では `Sitemap:` を書く。
 3. `public/_headers` で workers.dev に `X-Robots-Tag: noindex`。お問い合わせページはアクセス時に作るので、ページの中で同じヘッダーを付ける。
-- `SITE.noindex` は全ページ noindex のスイッチ。**今は true**。本番ドメインに切り替える前に false にする。
+- `SITE.noindex` は全ページ noindex のスイッチ。**今は true**（正式住所などが未確認のため）。本人確認と本番ドメインの切り替えが済んだら false にする。
 
 ## サイトマップ
 
-- `/sitemap.xml`（`src/pages/sitemap.xml.ts`）。ページを足したら `PAGES` にも足す。送信完了ページと 404 は載せない。
+- `/sitemap.xml`（`src/pages/sitemap.xml.ts`）。ページを足したら `PAGES` にも足す。
 
 ## アクセス解析
 
-- GA4 の測定 ID を `ANALYTICS.ga4MeasurementId` に入れると計測が始まる。本番のホストで開いたときだけ計測する（手元・workers.dev・プレビューは計測しない）。
+- GA4 の測定 ID を `ANALYTICS.ga4MeasurementId` に入れると計測が始まる（本番のホストだけ）。今は空。Cookie を使うので、入れるときはプライバシーポリシーの追加も検討する。

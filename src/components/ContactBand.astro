@@ -1,19 +1,18 @@
 ---
-// CONTACT 帯（濃紺）。TOP と下層ページの最後に置く
+// お問い合わせの帯（ティールのグラデーション）。各ページの最後に置く（仕様書 4〜6章の「問い合わせ導線」）
 import LinkButton from "@components/LinkButton.astro";
+import MailIcon from "@components/MailIcon.astro";
 ---
 
-<section class="bg-primary text-on-primary" aria-labelledby="contact-band-title">
-  <div class="container-site py-20 md:py-32">
-    <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between" data-reveal>
-      <div>
-        <p aria-hidden="true" class="font-en text-[40px] leading-none font-light tracking-[0.04em] md:text-[88px]">CONTACT</p>
-        <h2 id="contact-band-title" class="mt-3 text-[15px] font-medium tracking-[0.08em] text-on-primary/85 md:mt-5 md:text-[17px]">お問い合わせ</h2>
-        <p class="mt-6 max-w-xl text-on-primary/85">
-          営業に関するお悩み・ご相談は、お気軽にお問い合わせください。（仮の文言）
-        </p>
-      </div>
-      <LinkButton href="/contact/" variant="inverse">お問い合わせはこちら</LinkButton>
+<section class="relative overflow-hidden bg-gradient-to-r from-teal-strong to-teal" aria-labelledby="contact-band-title">
+  <div aria-hidden="true" class="pointer-events-none absolute -top-10 right-[20%] h-64 w-40 -skew-x-[28deg] bg-white/10"></div>
+  <div class="container-site relative flex flex-col gap-8 py-14 text-on-teal md:flex-row md:items-center md:justify-between md:py-16" data-reveal>
+    <div>
+      <h2 id="contact-band-title" class="text-[24px] font-bold md:text-[28px]">お問い合わせ</h2>
+      <p class="mt-2 text-[15px]">お取引・広告掲載・提携・サービスに関するご相談はこちらから。</p>
     </div>
+    <LinkButton href="/contact/" variant="white" class="self-start md:self-auto">
+      <MailIcon class="size-5 text-teal-strong" />お問い合わせはこちら
+    </LinkButton>
   </div>
 </section>
