@@ -20,8 +20,5 @@
     "microcms-js-sdk": "^3.6.0",
     "tailwindcss": "^4.3.5",
     "wrangler": "^4.171.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.20.7"
   }
 }
