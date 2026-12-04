@@ -60,7 +60,7 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 - 角丸はカードが `rounded-box`、ボタンが `rounded-button`（丸いボタン）、バッジは `rounded-full`。
 - 書体は Noto Sans JP（`font-sans`）。
 - 斜めの飾りは `Diagonals.astro`（CSS で描く）。参考画像の文字を画像に焼き込まず HTML で書く。
-- ロゴは `public/images/` の書き出し済み画像（HI reach は `logo-header.webp`、ポイフォは `poifo-logo.webp`）を使い、描き直さない。
+- ロゴは `public/images/` の書き出し済み画像（HI reach は `logo-header.webp`、ポイフォは `poifo-logo.webp`）を使い、描き直さない。ポイフォのキャラクター（ポイフォックス）は使わない（2026-12-04 yamadaさん）。
 - 見た目を変えたら、同じコミットで `docs/design.md` も更新する。
 
 ## スマホ表示を優先する
