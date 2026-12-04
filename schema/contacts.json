@@ -1,1 +1,58 @@
-{"apiFields":[{"fieldId":"category","name":"お問い合わせ種別","kind":"select","description":null,"required":false,"selectItems":[{"id":"partnership","value":"取引・提携"},{"id":"ads","value":"広告掲載"},{"id":"service","value":"サービス"},{"id":"other","value":"その他"}],"multipleSelect":false,"initialValue":null},{"fieldId":"company","name":"会社名・団体名","kind":"text","description":null,"required":false,"textSizeLimitValidation":null,"patternMatchValidation":null,"isUnique":false,"initialValue":null},{"fieldId":"name","name":"お名前","kind":"text","description":null,"required":false,"textSizeLimitValidation":null,"patternMatchValidation":null,"isUnique":false,"initialValue":null},{"fieldId":"email","name":"メールアドレス","kind":"text","description":null,"required":false,"textSizeLimitValidation":null,"patternMatchValidation":null,"isUnique":false,"initialValue":null},{"fieldId":"message","name":"お問い合わせ内容","kind":"textArea","description":null,"required":false,"textSizeLimitValidation":null,"patternMatchValidation":null,"initialValue":null}],"customFields":[]}
+{
+  "apiFields": [
+    {
+      "fieldId": "category",
+      "name": "お問い合わせ種別",
+      "kind": "select",
+      "required": false,
+      "selectItems": [
+        {
+          "id": "PTu2LLiFck",
+          "value": "取引・提携"
+        },
+        {
+          "id": "vpaR1U3a2v",
+          "value": "広告掲載"
+        },
+        {
+          "id": "N40AbXv4tt",
+          "value": "サービス"
+        },
+        {
+          "id": "J18OKeNWhs",
+          "value": "その他"
+        }
+      ],
+      "multipleSelect": false,
+      "selectInitialValue": []
+    },
+    {
+      "fieldId": "company",
+      "name": "会社名・団体名",
+      "kind": "text",
+      "required": false,
+      "isUnique": false
+    },
+    {
+      "fieldId": "name",
+      "name": "お名前",
+      "kind": "text",
+      "required": false,
+      "isUnique": false
+    },
+    {
+      "fieldId": "email",
+      "name": "メールアドレス",
+      "kind": "text",
+      "required": false,
+      "isUnique": false
+    },
+    {
+      "fieldId": "message",
+      "name": "お問い合わせ内容",
+      "kind": "textArea",
+      "required": false
+    }
+  ],
+  "customFields": []
+}
