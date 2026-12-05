@@ -34,47 +34,27 @@ const { media, point } = BUSINESSES;
       <ImagePlaceholder class="mt-6 aspect-[16/10] w-full md:mt-0 md:aspect-auto" />
     </section>
 
-    {/* ポイントサービス事業（ポイフォ） */}
-    <section id={point.id} class="scroll-mt-24 rounded-box border border-line p-6 md:p-10" data-reveal>
-      <div class="md:grid md:grid-cols-[1fr_260px] md:gap-10">
-        <div>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <img src="/images/poifo-logo.webp" alt="ポイフォ（POIFO）" width="480" height="203" class="h-14 w-auto md:h-16" loading="lazy" />
-            {!point.released && <span class="rounded-full bg-tint px-3 py-1 text-[13px] font-bold text-teal-strong">サービス準備中</span>}
-          </div>
-          <h2 class="mt-5 text-[22px] font-bold md:text-[28px]">{point.title}</h2>
-          <p class="mt-5">{point.summary}</p>
-          <ul class="mt-8 grid gap-4 sm:grid-cols-3 md:gap-5">
-            {
-              point.features.map((feature, index) => (
-                <li class="rounded-box bg-tint p-5">
-                  <p class="text-[13px] font-bold text-teal-strong">POINT {index + 1}</p>
-                  <p class="mt-1 font-bold">{feature.title}</p>
-                  <p class="mt-2 text-[14px] leading-relaxed text-muted">{feature.body}</p>
-                </li>
-              ))
-            }
-          </ul>
-          {
-            point.released && point.url ? (
-              <a href={point.url} target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 font-bold text-teal-strong underline underline-offset-4">
-                ポイフォのサイトを見る ↗
-              </a>
-            ) : (
-              <p class="mt-8 text-[14px] text-muted">現在サービス公開に向けて準備中です。公開後、こちらでご案内します。</p>
-            )
-          }
+    {/* ポイントサービス事業（ポイフォ）。公開までは「サービス準備中」と表示し、リンクは出さない（仕様書 5章） */}
+    <section id={point.id} class="scroll-mt-24 rounded-box border border-line p-6 md:grid md:grid-cols-[1fr_320px] md:gap-10 md:p-10" data-reveal>
+      <div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <img src="/images/poifo-logo.webp" alt="ポイフォ（POIFO）" width="480" height="203" class="h-14 w-auto md:h-16" loading="lazy" />
+          {!point.released && <span class="rounded-full bg-tint px-3 py-1 text-[13px] font-bold text-teal-strong">サービス準備中</span>}
         </div>
-        {/* サービス画像（ポイフォのキャラクター「ポイフォックス」。ポイフォのリポジトリの書き出し済み画像をそのまま使う） */}
-        <img
-          src="/images/poifox-wave.webp"
-          alt=""
-          width="426"
-          height="480"
-          loading="lazy"
-          class="mx-auto mt-8 w-40 md:mt-0 md:w-full md:max-w-[240px] md:self-center"
-        />
+        <h2 class="mt-5 text-[22px] font-bold md:text-[28px]">{point.title}</h2>
+        <p class="mt-5">{point.summary}</p>
+        {
+          point.released && point.url ? (
+            <a href={point.url} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 font-bold text-teal-strong underline underline-offset-4">
+              ポイフォのサイトを見る ↗
+            </a>
+          ) : (
+            <p class="mt-6 text-[14px] text-muted">現在準備中です。</p>
+          )
+        }
       </div>
+      {/* TODO(仕様): ポイフォのサービス画像が届いたら差し替える */}
+      <ImagePlaceholder class="mt-6 aspect-[16/10] w-full md:mt-0 md:aspect-auto" />
     </section>
   </div>
 

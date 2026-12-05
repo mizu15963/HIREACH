@@ -24,7 +24,7 @@
 - 理念の独立ページ・プライバシーポリシー・採用・IR・お知らせ・会員機能は初期範囲外。
 - トップのキービジュアルには「企業理念」のラベルを使わない（小さく「私たちについて」）。
 - 事業内容は `BUSINESSES`、事業者概要の表は `PROFILE.table`（`excerpt: true` の行がトップの抜粋）。どちらも `src/constants/index.ts`。
-- ポイフォの公開状況は `BUSINESSES.point.released`。false のあいだは「サービス準備中」を表示し、リンクを出さない。
+- ポイフォの公開状況は `BUSINESSES.point.released`。false のあいだは「サービス準備中」を表示し、リンクを出さない。特徴などの説明文は公開まで載せず、画像は仮置き（2026-12-04 yamadaさん）。
 
 ## head・SEO
 

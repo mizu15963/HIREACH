@@ -72,7 +72,6 @@
 | `public/images/logo-header.webp`・`logo.png` | HI reach のロゴ | クライアント支給「HI Reach_正式採用ロゴ.png」を加工 |
 | `public/favicon.png`・`apple-touch-icon.png` | ロゴの H マーク | 同上から切り出し |
 | `public/images/poifo-logo.webp` | ポイフォのロゴ | ポイフォのリポジトリの書き出し済み `poifo-logo-header.png` |
-| `public/images/poifox-wave.webp` | ポイフォのキャラクター（手を振る） | ポイフォのリポジトリの書き出し済み画像 |
 
 - 空の写真（キービジュアル）と Webメディア事業の写真は未支給。今は `Diagonals` の中のグラデーションと `ImagePlaceholder` で仮置き（`docs/todo.md`）。
 - 写真が届いたら WebP にし、幅 1600 / 800 の `srcset`、1 枚 200KB 以下を目安にする。alt は短く、飾りの画像は `alt=""`。
