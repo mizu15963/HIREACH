@@ -53,8 +53,17 @@ const { media, point } = BUSINESSES;
           )
         }
       </div>
-      {/* TODO(仕様): ポイフォのサービス画像が届いたら差し替える */}
-      <ImagePlaceholder class="mt-6 aspect-[16/10] w-full md:mt-0 md:aspect-auto" />
+      {/* ポイフォのサービス画像（支給のスマホ紹介グラフィック。左側は白い余白なので右寄りで切り抜く） */}
+      <img
+        src="/images/poifo-phone-800.webp"
+        srcset="/images/poifo-phone-800.webp 800w, /images/poifo-phone-1600.webp 1600w"
+        sizes="(min-width: 768px) 320px, 100vw"
+        alt="ポイフォのスマホ画面のイメージ"
+        width="800"
+        height="400"
+        loading="lazy"
+        class="mt-6 aspect-[4/3] w-full rounded-box object-cover object-[72%_center] md:mt-0 md:aspect-auto md:h-full"
+      />
     </section>
   </div>
 

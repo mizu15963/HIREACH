@@ -58,7 +58,7 @@
 | `Header` / `Footer` | 共通ヘッダー・フッター |
 | `SectionHeading` | 中央揃えの「和文見出し＋英字ラベル」 |
 | `PageHeader` | 下層ページの淡いティールの見出し帯 |
-| `Diagonals` | 斜めのグラフィック（`hero` はトップのキービジュアル、`soft` は背景の薄い飾り）。CSS で描く |
+| `Diagonals` | 斜めのグラフィック（見出し・帯の背景の薄い飾り）。CSS で描く |
 | `ProfileTable` | 事業者概要の表（`excerpt` でトップ用の抜粋） |
 | `LinkButton` | ボタン（primary / outline / white） |
 | `ContactBand` | お問い合わせ帯（ティールのグラデーション） |
@@ -72,6 +72,8 @@
 | `public/images/logo-header.webp`・`logo.png` | HI reach のロゴ | クライアント支給「HI Reach_正式採用ロゴ.png」を加工 |
 | `public/favicon.png`・`apple-touch-icon.png` | ロゴの H マーク | 同上から切り出し |
 | `public/images/poifo-logo.webp` | ポイフォのロゴ | ポイフォのリポジトリの書き出し済み `poifo-logo-header.png` |
+| `public/images/hero-sky-{1600,800}.webp` | トップのキービジュアル（空と街並み＋斜めの帯） | クライアント支給（2026-12-05）。1024px 以上は背景、未満は文字の下に右寄りで切り抜き |
+| `public/images/poifo-phone-{1600,800}.webp` | ポイフォのスマホ紹介グラフィック | クライアント支給（2026-12-05）。事業内容ページのポイフォ欄 |
 
-- 空の写真（キービジュアル）と Webメディア事業の写真は未支給。今は `Diagonals` の中のグラデーションと `ImagePlaceholder` で仮置き（`docs/todo.md`）。
+- Webメディア事業の写真は未支給。今は `ImagePlaceholder` で仮置き（`docs/todo.md`）。
 - 写真が届いたら WebP にし、幅 1600 / 800 の `srcset`、1 枚 200KB 以下を目安にする。alt は短く、飾りの画像は `alt=""`。

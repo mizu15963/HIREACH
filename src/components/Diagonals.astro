@@ -1,28 +1,12 @@
 ---
 // 斜めのグラフィック（参考デザインの飾り）。画像を使わず CSS で描く。読み上げない
-// variant: hero（トップのキービジュアル。空の写真の枠を含む）/ soft（見出しや帯の背景の薄い飾り）
+// 見出しや帯の背景の薄い飾り（トップのキービジュアルは支給画像 hero-sky を使う）
 interface Props {
-  variant?: "hero" | "soft";
+  variant?: "soft";
 }
-const { variant = "soft" } = Astro.props;
 ---
 
-{
-  variant === "soft" ? (
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-      <div class="absolute -top-10 -left-16 h-48 w-40 -skew-x-[28deg] bg-gradient-to-b from-teal/15 to-transparent md:-left-6 md:h-64 md:w-56" />
-      <div class="absolute -right-10 -bottom-10 h-48 w-40 -skew-x-[28deg] bg-gradient-to-t from-teal/15 to-transparent md:right-10 md:h-64 md:w-56" />
-    </div>
-  ) : (
-    <div aria-hidden="true" class="pointer-events-none relative mx-auto aspect-[4/3] w-full max-w-[560px]">
-      {/* 後ろの薄い帯 */}
-      <div class="absolute top-[4%] left-[8%] h-[92%] w-[34%] -skew-x-[28deg] rounded-[10px] bg-gradient-to-b from-teal/25 to-teal/5" />
-      {/* 空の写真の枠。TODO(仕様): 空・街並みの写真が届いたら、ここに <img>（WebP・幅1600/800）を入れる */}
-      <div class="absolute top-0 left-[30%] h-full w-[48%] -skew-x-[28deg] overflow-hidden rounded-[10px] bg-gradient-to-b from-[#7cc8ee] via-[#c5e8f7] to-[#eef9fb]">
-        <div class="absolute bottom-0 left-0 h-[22%] w-full bg-gradient-to-t from-teal/35 to-transparent" />
-      </div>
-      {/* 手前のティールの帯 */}
-      <div class="absolute top-[10%] right-[2%] h-[80%] w-[18%] -skew-x-[28deg] rounded-[10px] bg-gradient-to-b from-teal to-teal/40" />
-    </div>
-  )
-}
+<div aria-hidden="true" class="pointer-events-none absolute inset-0">
+  <div class="absolute -top-10 -left-16 h-48 w-40 -skew-x-[28deg] bg-gradient-to-b from-teal/15 to-transparent md:-left-6 md:h-64 md:w-56" />
+  <div class="absolute -right-10 -bottom-10 h-48 w-40 -skew-x-[28deg] bg-gradient-to-t from-teal/15 to-transparent md:right-10 md:h-64 md:w-56" />
+</div>
