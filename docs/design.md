@@ -55,7 +55,7 @@
 
 | 部品 | 役割 |
 |---|---|
-| `Logo` | HI reach のロゴ（`public/images/logo-header.webp`。支給画像の余白を切り、背景を透過して書き出したもの） |
+| `Logo` | HI Reach のロゴ（`public/images/logo-header.webp`。支給画像の余白を切り、背景を透過して書き出したもの） |
 | `Header` / `Footer` | 共通ヘッダー・フッター |
 | `SectionHeading` | 中央揃えの「和文見出し＋英字ラベル」 |
 | `PageHeader` | 下層ページの淡いティールの見出し帯 |
@@ -71,7 +71,7 @@
 
 | ファイル | 中身 | 出どころ |
 |---|---|---|
-| `public/images/logo-header.webp`・`logo.png` | HI reach のロゴ | クライアント支給「HI Reach_正式採用ロゴ.png」を加工 |
+| `public/images/logo-header.webp`・`logo.png` | HI Reach のロゴ | クライアント支給「HI Reach_正式採用ロゴ.png」を加工 |
 | `public/favicon.png`・`apple-touch-icon.png` | ロゴの H マーク | 同上から切り出し |
 | `public/images/poifo-logo.webp` | ポイフォのロゴ | ポイフォのリポジトリの書き出し済み `poifo-logo-header.png` |
 | `public/images/hero-sky-{1600,800}.webp` | トップのキービジュアル（空と街並み＋斜めの帯） | クライアント支給（2026-12-05）。1280px 以上は背景、未満は文字の下に右寄りで切り抜き |

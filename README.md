@@ -1,6 +1,6 @@
-# HI reach（エイチアイリーチ）公式サイト
+# HI Reach（エイチアイリーチ）公式サイト
 
-個人事業「エイチアイリーチ（HI reach）」の公式サイト。Astro ＋ Tailwind CSS 4 で作り、Cloudflare Workers Builds で配信するコーポレートサイト。お問い合わせは microCMS に保存する。
+個人事業「エイチアイリーチ（HI Reach）」の公式サイト。Astro ＋ Tailwind CSS 4 で作り、Cloudflare Workers Builds で配信するコーポレートサイト。お問い合わせは microCMS に保存する。
 
 ```sh
 npm ci

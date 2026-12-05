@@ -11,7 +11,7 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 
 ## このサイトの前提
 
-- 個人事業「エイチアイリーチ」（ブランド表記 **HI reach**、reach は小文字）の公式サイト。新規構築で、旧サイトからの移行はない。
+- 個人事業「エイチアイリーチ」（ブランド表記 **HI Reach**。仕様書は「HI reach」だが、支給ロゴに合わせて R を大文字にする。2026-12-05 決定）の公式サイト。新規構築で、旧サイトからの移行はない。
 - 文言・掲載値・ページ構成の正は、クライアントの「HI reach 事業者サイト実装仕様書」（2026-12-04 版。リポジトリには入れず、プロジェクトの共有フォルダに保管）。要点は `docs/site.md`。参考の一枚画像はレイアウトの参考で、文言・事業の状態・ナビは仕様書を優先する。
 - 個人事業なので、法人格・法人番号・設立日などは載せない。
 - 構成は Astro ＋ `@astrojs/cloudflare` ＋ Tailwind CSS 4。Cloudflare **Workers Builds** でビルド・配信する（Pages・GitHub Actions は使わない）。`main` にプッシュすると本番にデプロイされる。
@@ -60,7 +60,7 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 - 角丸はカードが `rounded-box`、ボタンが `rounded-button`（丸いボタン）、バッジは `rounded-full`。
 - 書体は Noto Sans JP（`font-sans`）。
 - 斜めの飾りは `Diagonals.astro`（CSS で描く）。参考画像の文字を画像に焼き込まず HTML で書く。
-- ロゴは `public/images/` の書き出し済み画像（HI reach は `logo-header.webp`、ポイフォは `poifo-logo.webp`）を使い、描き直さない。ポイフォのキャラクター（ポイフォックス）は使わない（2026-12-04 yamadaさん）。
+- ロゴは `public/images/` の書き出し済み画像（HI Reach は `logo-header.webp`、ポイフォは `poifo-logo.webp`）を使い、描き直さない。ポイフォのキャラクター（ポイフォックス）は使わない（2026-12-04 yamadaさん）。
 - 見た目を変えたら、同じコミットで `docs/design.md` も更新する。
 
 ## スマホ表示を優先する
