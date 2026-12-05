@@ -9,7 +9,6 @@
 - [ ] 正式ロゴ（仕様書では HI reach のロゴは仮素材。届いたら `public/images/logo-header.webp`・`logo.png`・favicon を差し替え）
 - [ ] ポイフォの公開状況 → 公開したら `BUSINESSES.point.released` を true にし、`url` と説明を更新
 - [ ] デジタルギフトの実際の審査要件（個人事業者でよいか、プライバシーポリシーが要るか等）。不足があれば追加
-- [ ] 本番ドメイン → `astro.config.mjs` の `site`
 
 ## 素材待ち
 
@@ -24,7 +23,6 @@
 ## 公開前の確認（仕様書 8章）
 
 - [ ] PC・スマホ表示、各リンク、フォームの正常系・異常系、実際のメール受信、HTTPS
-- [ ] `SITE.noindex` を `false` にする
 
 ## 技術
 

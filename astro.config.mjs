@@ -5,8 +5,8 @@ import cloudflare from "@astrojs/cloudflare";
 
 // https://astro.build/config
 export default defineConfig({
-  // 本番の URL（canonical・OGP・サイトマップに使う）。TODO(仕様): ドメインが決まったら差し替える（docs/todo.md）
-  site: "https://www.example.com/",
+  // 本番の URL（canonical・OGP・サイトマップに使う）。さくらで取得済みのドメインの www を使い、www なしは Cloudflare で www へ転送する
+  site: "https://www.hireach.jp/",
   trailingSlash: "always",
   build: { format: "directory" },
   // セッション機能は使っていない。指定しないと Cloudflare アダプターが KV（SESSION）のバインディングを足し、デプロイが失敗する

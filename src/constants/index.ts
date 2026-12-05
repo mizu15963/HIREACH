@@ -11,9 +11,9 @@ export const SITE = {
   title: "HI reach（エイチアイリーチ）",
   description:
     "HI reach（エイチアイリーチ）は、人への深い理解を起点に、情報とサービスをつなぎ、課題解決と新たな価値の創出を目指します。",
-  // true にすると全ページを noindex にする。正式住所などを本人確認して公開するまで true のまま（docs/todo.md）
+  // true にすると全ページを noindex にする（2026-12-05 公開のため false）
   // プレビューのビルドと workers.dev は、これとは別に自動で noindex になる（docs/site.md）
-  noindex: true,
+  noindex: false,
   // テーマの色（navy と同じ値。CSS の変数が使えない theme-color 用）
   themeColor: "#10243D",
 } as const;

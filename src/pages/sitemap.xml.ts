@@ -6,7 +6,7 @@ export const prerender = true;
 const PAGES = ["/", "/business/", "/profile/", "/contact/"];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://www.example.com/");
+  const base = site ?? new URL("https://www.hireach.jp/");
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

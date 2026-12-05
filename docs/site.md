@@ -29,7 +29,7 @@
 ## head・SEO
 
 - `<title>`: トップは「HI reach（エイチアイリーチ）」だけ、下層は「ページ名 | HI reach（エイチアイリーチ）」。
-- canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`。今は仮の `www.example.com`）。OG 画像は `/images/og.png`（未作成。`docs/todo.md`）。
+- canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`。`https://www.hireach.jp/`）。OG 画像は `/images/og.png`（未作成。`docs/todo.md`）。
 - 構造化データ: トップに WebSite と Organization（住所は入れない）、下層に BreadcrumbList（`src/libs/structuredData.ts`）。
 
 ## プレビュー（検索に載せない仕組み）
@@ -37,7 +37,7 @@
 1. `WORKERS_CI_BRANCH`（Cloudflare がビルド時に入れる）が `main` 以外なら、全ページ `noindex, nofollow`（`src/libs/env.ts`）。
 2. 同じ条件で `robots.txt` を `Disallow: /`。本番では `Sitemap:` を書く。
 3. `public/_headers` で workers.dev に `X-Robots-Tag: noindex`。お問い合わせページはアクセス時に作るので、ページの中で同じヘッダーを付ける。
-- `SITE.noindex` は全ページ noindex のスイッチ。**今は true**（正式住所などが未確認のため）。本人確認と本番ドメインの切り替えが済んだら false にする。
+- `SITE.noindex` は全ページ noindex のスイッチ。2026-12-05 の公開で `false` にした。
 
 ## サイトマップ
 
