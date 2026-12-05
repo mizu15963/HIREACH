@@ -16,13 +16,13 @@
 
 ## 公開（本番ドメイン `hireach.jp`）
 
-ドメインはさくらインターネットで取得済みで、さくらのメールにも使っている。サイトもこのドメインで出すため、DNS を Cloudflare に移す。
+ドメインはさくらインターネットで取得済み（DNS もさくら）。メールは Google Workspace で受けている。サイトもこのドメインで出すため、DNS を Cloudflare に移す。
 
-1. Cloudflare に `hireach.jp` を追加（Free プラン）。読み込まれたレコードを、さくらのコントロールパネルの「ゾーン編集」のレコード一覧と 1 件ずつ見比べ、足りないものを足す。特にメール用（MX・SPF の TXT・DKIM・DMARC・`mail` などのホスト）。メール用のレコードはプロキシをオフ（灰色の雲）にする。
+1. Cloudflare に `hireach.jp` を追加（Free プラン）。読み込まれたレコードを、さくらのコントロールパネルの「ゾーン編集」のレコード一覧と 1 件ずつ見比べ、足りないものを足す。2026-12-05 時点のさくらのレコードは、`@` の MX（`smtp.google.com`）・SPF の TXT・Google のサイト確認の TXT、`google._domainkey` の TXT（DKIM）、`_dmarc` の TXT の 5 つ（NS を除く）。値はさくらの画面からそのまま写す。A・CNAME はない。
 2. さくらの会員メニューで、ネームサーバーを Cloudflare が指定する 2 つに変える。反映は数時間〜1 日。反映後にメールの送受信を確かめる。
 3. `astro.config.mjs` の `site` は `https://www.hireach.jp/`、`SITE.noindex` は `false`（済み）。
-4. Worker の「ドメインとルート → カスタムドメイン」に `www.hireach.jp` を追加。さくらの Web サイト用の `www` の A レコードがあれば先に消す。
+4. Worker の「ドメインとルート → カスタムドメイン」に `www.hireach.jp` を追加。`www` のレコードは今はないので、そのまま追加できる。
 5. apex（www なし）は www へ 301 のリダイレクトルール、「常に HTTPS を使用」をオン。
-   - 注意: さくらのメールは MX の行き先が `hireach.jp` そのもの（apex の A レコード）になっていることがある。その場合 apex の A レコードをプロキシ（橙の雲）にするとメールが届かなくなる。先に MX の行き先を、さくらのサーバー名（`<アカウント>.sakura.ne.jp` など。さくらの「サーバ情報」に載っている）に変え、メールが届くのを確かめてから apex をプロキシにする。
+   - apex には A レコードがないので、リダイレクト用にプロキシ付きのダミーの A レコード（`192.0.2.1`、橙の雲）を足す。メールは MX で Google に向くので影響しない。
 6. AI Crawl Control の設定を確認し、方針をユーザーに決めてもらう。
 7. GA4 の測定 ID を `ANALYTICS.ga4MeasurementId` に入れる。Search Console はドメインプロパティを DNS の TXT で確認し、サイトマップを送信。
