@@ -4,7 +4,7 @@
 
 ## 前提（仕様書 1章）
 
-- 屋号: エイチアイリーチ。ブランド表記: **HI reach**（reach は小文字）。
+- 屋号: エイチアイリーチ。ブランド表記: **HI Reach**（仕様書は「HI reach」だが、支給ロゴに合わせて R を大文字にする。2026-12-05 決定）。
 - 個人事業主の公式サイト。法人格・法人番号・設立日などは載せない。
 - デジタルギフトの審査・取引先からの問い合わせに対応するための最小構成。
 - ポイフォ（POIFO）は開発状況に合わせて紹介する（公開までは「サービス準備中」、未公開の URL にリンクしない）。将来、法人に移したら運営者情報を更新する。
@@ -20,7 +20,7 @@
 | 404 | ページが見つかりません | `src/pages/404.astro` | | ビルド時 |
 
 - 共通ヘッダー: ロゴ（トップへ）／事業内容／事業者概要／お問い合わせ（強調ボタン）。スマホはメニューに収納。
-- 共通フッター: 同じリンク（＋トップ）と「© HI reach. All Rights Reserved.」。
+- 共通フッター: 同じリンク（＋トップ）と「© HI Reach. All Rights Reserved.」。
 - 理念の独立ページ・プライバシーポリシー・採用・IR・お知らせ・会員機能は初期範囲外。
 - トップのキービジュアルには「企業理念」のラベルを使わない（小さく「私たちについて」）。
 - 事業内容は `BUSINESSES`、事業者概要の表は `PROFILE.table`（`excerpt: true` の行がトップの抜粋）。どちらも `src/constants/index.ts`。
@@ -28,7 +28,7 @@
 
 ## head・SEO
 
-- `<title>`: トップは「HI reach（エイチアイリーチ）」だけ、下層は「ページ名 | HI reach（エイチアイリーチ）」。
+- `<title>`: トップは「HI Reach（エイチアイリーチ）」だけ、下層は「ページ名 | HI Reach（エイチアイリーチ）」。
 - canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`。`https://www.hireach.jp/`）。OG 画像は `/images/og.png`（未作成。`docs/todo.md`）。
 - 構造化データ: トップに WebSite と Organization（住所は入れない）、下層に BreadcrumbList（`src/libs/structuredData.ts`）。
 
