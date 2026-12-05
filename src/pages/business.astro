@@ -4,7 +4,6 @@ import Layout from "@layouts/Layout.astro";
 import PageHeader from "@components/PageHeader.astro";
 import ContactBand from "@components/ContactBand.astro";
 import LaptopIcon from "@components/LaptopIcon.astro";
-import ImagePlaceholder from "@components/ImagePlaceholder.astro";
 import { BUSINESSES } from "@constants/index.ts";
 import { breadcrumbStructuredData } from "@libs/structuredData.ts";
 
@@ -30,8 +29,17 @@ const { media, point } = BUSINESSES;
         <p class="mt-5">{media.summary}</p>
         {/* 媒体へのリンクは必要に応じて追加する（初期は必須でない。仕様書 5章） */}
       </div>
-      {/* TODO(仕様): Webメディア事業のイメージ写真が届いたら差し替える */}
-      <ImagePlaceholder class="mt-6 aspect-[16/10] w-full md:mt-0 md:aspect-auto" />
+      {/* Webメディア事業の画像（支給のノートPCのグラフィック。左側は白い余白なのでPCが入るよう右寄りで切り抜く） */}
+      <img
+        src="/images/web-media-laptop-800.webp"
+        srcset="/images/web-media-laptop-800.webp 800w, /images/web-media-laptop-1600.webp 1600w"
+        sizes="(min-width: 768px) 320px, 100vw"
+        alt="Webメディアの画面を表示したノートPCのイメージ"
+        width="800"
+        height="400"
+        loading="lazy"
+        class="mt-6 aspect-[4/3] w-full rounded-box object-cover object-[70%_center] md:mt-0 md:aspect-auto md:h-full"
+      />
     </section>
 
     {/* ポイントサービス事業（ポイフォ）。公開までは「サービス準備中」と表示し、リンクは出さない（仕様書 5章） */}
