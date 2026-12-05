@@ -19,6 +19,8 @@ const { media, point } = BUSINESSES;
   {/* キービジュアル（「企業理念」のラベルは使わない。仕様書 4章） */}
   {/* 背景は支給のキービジュアル画像（空と街並み＋斜めの帯。左側が白く抜けているので、1280px 以上は文字を左に重ねる） */}
   <section class="relative overflow-hidden">
+    {/* 線は画像の下に置き、支給画像を隠さない */}
+    <PaintStroke variant="hero" />
     <img
       src="/images/hero-sky-1600.webp"
       srcset="/images/hero-sky-800.webp 800w, /images/hero-sky-1600.webp 1600w"
@@ -29,7 +31,6 @@ const { media, point } = BUSINESSES;
       fetchpriority="high"
       class="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[80%] object-cover object-right [mask-image:linear-gradient(to_right,transparent,black_20%)] xl:block"
     />
-    <PaintStroke variant="hero" />
     <div class="container-site relative z-10 pt-10 md:pt-16 xl:pt-32 xl:pb-36">
       <div class="xl:max-w-[560px]" data-reveal>
         <p class="text-[13px] font-bold tracking-[0.12em] text-teal-strong">私たちについて</p>
@@ -53,7 +54,7 @@ const { media, point } = BUSINESSES;
       alt=""
       width="800"
       height="400"
-      class="mt-6 aspect-[4/3] w-full object-cover object-[78%_center] sm:aspect-[16/9] xl:hidden"
+      class="relative mt-6 aspect-[4/3] w-full [mask-image:linear-gradient(to_bottom,transparent,black_20%)] object-cover object-[78%_center] sm:aspect-[16/9] xl:hidden"
     />
   </section>
 
