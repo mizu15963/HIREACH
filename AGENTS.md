@@ -80,5 +80,5 @@ AI エージェント（Claude Code・Codex・Cursor など）がこのリポジ
 
 ## 検索エンジン対策の注意
 
-- `SITE.noindex` は公開前の今は `true`（全ページ noindex）。**正式住所などの本人確認が済み、本番ドメインに切り替える前に `false` にする**。
+- 本番は `https://www.hireach.jp/`（2026-12-05 公開）。`SITE.noindex` は `false`。公開を止めたいときだけ `true` にする（全ページ noindex）。
 - workers.dev とプレビューのビルドは、`SITE.noindex` とは別に自動で noindex になる（`docs/site.md` の「プレビュー」）。
