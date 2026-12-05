@@ -2,6 +2,7 @@
 // 下層ページの見出し: 淡いティールの帯に「和文 / 英字」（仕様書 5〜7章）。斜めの飾りは Diagonals
 import SectionHeading from "@components/SectionHeading.astro";
 import Diagonals from "@components/Diagonals.astro";
+import RibbonLines from "@components/RibbonLines.astro";
 interface Props {
   ja: string;
   en: string;
@@ -11,7 +12,8 @@ const { ja, en } = Astro.props;
 
 <div class="relative overflow-hidden bg-tint">
   <Diagonals />
-  <div class="container-site relative py-14 md:py-20">
+  <RibbonLines variant="page" />
+  <div class="container-site relative z-10 py-14 md:py-20">
     <SectionHeading ja={ja} en={en} level="h1" />
   </div>
 </div>

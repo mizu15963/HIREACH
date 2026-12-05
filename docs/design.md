@@ -6,7 +6,8 @@
 
 - 白基調・ティールブルー・ネイビー・斜めのグラフィック・空の写真・広い余白。
 - 参考画像の文字は画像に焼き込まず HTML で書く。飾りの画像と本文を分ける。
-- 動きはスクロールでのフェードアップ（`data-reveal`）だけ。`prefers-reduced-motion` の人には動かさない。JavaScript が動かなくても表示される。
+- 動きはスクロールでのフェードアップ（`data-reveal`）と、波のように揺れるライン（`RibbonLines.astro`）。`prefers-reduced-motion` の人には動かさない。JavaScript が動かなくても表示される。
+- ライン: 要（kaname）のコーポレートサイトと同じ仕組みで、色をティールにしたもの。トップのキービジュアル（`hero`）と事業内容（`business`）は、画面に入ると線をゆっくり引き、そのあとゆっくり揺れる。下層ページの見出し帯（`PageHeader`）は動かさずに置く（`page`）。線は画像の上・文字の下に乗算で重ね、置いた section の外へは出さない。お問い合わせ帯には付けない。
 - スマホ 375px を基準に、PC は最大幅 1200px。スマホは 1 列、横スクロールなし。
 
 ## 配色（`src/styles/global.css` の `@theme`）
@@ -59,6 +60,7 @@
 | `SectionHeading` | 中央揃えの「和文見出し＋英字ラベル」 |
 | `PageHeader` | 下層ページの淡いティールの見出し帯 |
 | `Diagonals` | 斜めのグラフィック（見出し・帯の背景の薄い飾り）。CSS で描く |
+| `RibbonLines` | 波のように揺れるライン（`hero` / `business` / `page`） |
 | `ProfileTable` | 事業者概要の表（`excerpt` でトップ用の抜粋） |
 | `LinkButton` | ボタン（primary / outline / white） |
 | `ContactBand` | お問い合わせ帯（ティールのグラデーション） |
