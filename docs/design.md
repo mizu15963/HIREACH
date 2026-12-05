@@ -62,7 +62,7 @@
 | `ProfileTable` | 事業者概要の表（`excerpt` でトップ用の抜粋） |
 | `LinkButton` | ボタン（primary / outline / white） |
 | `ContactBand` | お問い合わせ帯（ティールのグラデーション） |
-| `ImagePlaceholder` | 写真の仮置き |
+| `ImagePlaceholder` | 写真の仮置き（今は未使用。画像が届く前の仮置きに使う） |
 | `MailIcon` / `LaptopIcon` | アイコン |
 
 ## 画像
@@ -74,6 +74,6 @@
 | `public/images/poifo-logo.webp` | ポイフォのロゴ | ポイフォのリポジトリの書き出し済み `poifo-logo-header.png` |
 | `public/images/hero-sky-{1600,800}.webp` | トップのキービジュアル（空と街並み＋斜めの帯） | クライアント支給（2026-12-05）。1280px 以上は背景、未満は文字の下に右寄りで切り抜き |
 | `public/images/poifo-phone-{1600,800}.webp` | ポイフォのスマホ紹介グラフィック | クライアント支給（2026-12-05）。事業内容ページのポイフォ欄 |
+| `public/images/web-media-laptop-{1600,800}.webp` | Webメディアの画面を表示したノートPCのグラフィック | クライアント支給（2026-12-05）。事業内容ページのWebメディア欄。PCが入るよう右寄りで切り抜き |
 
-- Webメディア事業の写真は未支給。今は `ImagePlaceholder` で仮置き（`docs/todo.md`）。
 - 写真が届いたら WebP にし、幅 1600 / 800 の `srcset`、1 枚 200KB 以下を目安にする。alt は短く、飾りの画像は `alt=""`。
