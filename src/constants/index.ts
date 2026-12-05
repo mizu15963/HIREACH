@@ -4,13 +4,13 @@
 
 // サイト全体の設定
 export const SITE = {
-  // ブランド表記は「HI reach」（reach は小文字）。屋号は「エイチアイリーチ」
-  name: "HI reach",
+  // ブランド表記は「HI Reach」（R は大文字。支給ロゴに合わせる。2026-12-05 決定）。屋号は「エイチアイリーチ」
+  name: "HI Reach",
   nameKana: "エイチアイリーチ",
   // <title> とOGPのサイト名
-  title: "HI reach（エイチアイリーチ）",
+  title: "HI Reach（エイチアイリーチ）",
   description:
-    "HI reach（エイチアイリーチ）は、人への深い理解を起点に、情報とサービスをつなぎ、課題解決と新たな価値の創出を目指します。",
+    "HI Reach（エイチアイリーチ）は、人への深い理解を起点に、情報とサービスをつなぎ、課題解決と新たな価値の創出を目指します。",
   // true にすると全ページを noindex にする。正式住所などを本人確認して公開するまで true のまま（docs/todo.md）
   // プレビューのビルドと workers.dev は、これとは別に自動で noindex になる（docs/site.md）
   noindex: true,
@@ -49,7 +49,7 @@ export const BUSINESSES = {
 // 所在地は本人の正式住所（2026-12-05 受領）
 export const PROFILE = {
   table: [
-    { label: "屋号", value: "エイチアイリーチ（HI reach）", excerpt: true },
+    { label: "屋号", value: "エイチアイリーチ（HI Reach）", excerpt: true },
     { label: "事業形態", value: "個人事業", excerpt: true },
     { label: "事業者名", value: "伊藤颯汰", excerpt: true },
     { label: "所在地", value: "〒482-0042\n愛知県岩倉市中本町西出口49番地4 casita岩倉D", excerpt: false },
