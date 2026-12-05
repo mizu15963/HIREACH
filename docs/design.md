@@ -72,7 +72,7 @@
 | `public/images/logo-header.webp`・`logo.png` | HI reach のロゴ | クライアント支給「HI Reach_正式採用ロゴ.png」を加工 |
 | `public/favicon.png`・`apple-touch-icon.png` | ロゴの H マーク | 同上から切り出し |
 | `public/images/poifo-logo.webp` | ポイフォのロゴ | ポイフォのリポジトリの書き出し済み `poifo-logo-header.png` |
-| `public/images/hero-sky-{1600,800}.webp` | トップのキービジュアル（空と街並み＋斜めの帯） | クライアント支給（2026-12-05）。1024px 以上は背景、未満は文字の下に右寄りで切り抜き |
+| `public/images/hero-sky-{1600,800}.webp` | トップのキービジュアル（空と街並み＋斜めの帯） | クライアント支給（2026-12-05）。1280px 以上は背景、未満は文字の下に右寄りで切り抜き |
 | `public/images/poifo-phone-{1600,800}.webp` | ポイフォのスマホ紹介グラフィック | クライアント支給（2026-12-05）。事業内容ページのポイフォ欄 |
 
 - Webメディア事業の写真は未支給。今は `ImagePlaceholder` で仮置き（`docs/todo.md`）。
