@@ -46,13 +46,13 @@ export const BUSINESSES = {
 } as const;
 
 // 事業者概要（/profile/ の表、TOP の抜粋）。仕様書 6章
-// TODO(仕様): 所在地は本人の正式住所（郵便番号・番地・建物名）を受領してから反映する。推測で書かない・仮文字のまま公開しない
+// 所在地は本人の正式住所（2026-12-05 受領）
 export const PROFILE = {
   table: [
     { label: "屋号", value: "エイチアイリーチ（HI reach）", excerpt: true },
     { label: "事業形態", value: "個人事業", excerpt: true },
     { label: "事業者名", value: "伊藤颯汰", excerpt: true },
-    { label: "所在地", value: "〒000-0000\n（正式住所を確認のうえ掲載します）", excerpt: false },
+    { label: "所在地", value: "〒482-0042\n愛知県岩倉市中本町西出口49番地4 casita岩倉D", excerpt: false },
     { label: "事業内容", value: "Webメディア事業\nポイントサービス事業", excerpt: true },
     { label: "お問い合わせ", value: "お問い合わせフォーム", href: "/contact/", excerpt: false },
   ],

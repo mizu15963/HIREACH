@@ -4,7 +4,6 @@
 
 ## 本人確認待ち（仕様書 8章「公開前確認」）
 
-- [ ] 正式住所（郵便番号・番地・建物名）→ `PROFILE.table` の所在地。推測で書かない・仮の文字のまま公開しない
 - [ ] お問い合わせの受信先メールアドレス → microCMS の Webhook のメール通知に登録（コードには書かない）
 - [ ] 屋号・ブランド表記の確認（仕様書は「HI reach」＝ reach 小文字だが、支給ロゴは「HI Reach」表記）
 - [ ] 正式ロゴ（仕様書では HI reach のロゴは仮素材。届いたら `public/images/logo-header.webp`・`logo.png`・favicon を差し替え）
