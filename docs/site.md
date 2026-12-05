@@ -29,7 +29,7 @@
 ## head・SEO
 
 - `<title>`: トップは「HI Reach（エイチアイリーチ）」だけ、下層は「ページ名 | HI Reach（エイチアイリーチ）」。
-- canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`。`https://www.hireach.jp/`）。OG 画像は `/images/og.png`（未作成。`docs/todo.md`）。
+- canonical・OGP は常に本番ドメイン（`astro.config.mjs` の `site`。`https://www.hireach.jp/`）。OG 画像は `/images/og.png`（1200×630。ロゴとキービジュアルを組み合わせたもの）。
 - 構造化データ: トップに WebSite と Organization（住所は入れない）、下層に BreadcrumbList（`src/libs/structuredData.ts`）。
 
 ## プレビュー（検索に載せない仕組み）
