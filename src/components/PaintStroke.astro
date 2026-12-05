@@ -1,0 +1,111 @@
+---
+// ペンキで線を描くような演出（docs/design.md の「動き」）。太い1本の線（丸い端）を、画面に入ったときに一気に引く
+// 置き場所: トップのキービジュアル（hero）・事業内容（business）・下層ページの見出し帯（page）
+// ・hero: 0.5 秒待ってから 0.7 秒で引く。前半はゆっくり、後半で一気に
+// ・business: 画面に 30% 入ったら 1.5 秒で引く（途中で輪を描く）
+// ・page: 読み込み後 0.3 秒待ってから 0.8 秒で引く
+// ・一度引いたらそのまま。prefers-reduced-motion の人と JavaScript が動かないときは、最初から引いた状態で出す
+// 置いた要素の中だけに出す（親に relative overflow-hidden が要る）。線は画像の上・文字の下（文字側の要素に relative z-10 を付ける）。クリックは素通し
+
+interface Props {
+  variant?: "hero" | "business" | "page";
+}
+const { variant = "hero" } = Astro.props;
+
+// 座標は viewBox の上で考え、端は画面の外まで伸ばして切れ目を見せない。preserveAspectRatio は slice（縦横比を保って、はみ出しを切る）
+// stops は線のグラデーション（左から右）。文字が上に乗るので、ティールを白で薄めた色にしている
+const variants = {
+  hero: {
+    viewBox: "0 0 1920 1153",
+    d: "M-160 40C-60 220 120 380 360 420C560 452 700 380 880 372C1040 366 1120 460 1180 600C1260 790 1380 960 1620 980C1800 994 1980 880 2120 720",
+    width: 300,
+    stops: ["#ffffff", "#7fd2d6", "#d2f0f1"],
+    offsets: [0, 0.52, 1],
+  },
+  business: {
+    viewBox: "0 0 1920 1640",
+    d: "M-320 640C-200 380 140 80 440 200C600 264 660 400 672 560C684 720 660 980 820 1060C960 1130 1180 1060 1360 960C1520 870 1700 760 1760 560C1800 400 1700 270 1560 250C1400 228 1280 340 1200 470C1080 670 1000 960 1090 1200C1170 1410 1400 1480 1640 1480C1860 1480 2100 1470 2200 1580",
+    width: 300,
+    stops: ["#ffffff", "#d2f0f1", "#7fd2d6"],
+    offsets: [0, 0.41, 0.82],
+  },
+  page: {
+    viewBox: "0 0 1920 420",
+    d: "M820 520C900 340 1040 220 1220 230C1400 240 1480 380 1640 360C1780 342 1880 200 2040 80",
+    width: 150,
+    stops: ["#ffffff", "#9edcdf", "#d2f0f1"],
+    offsets: [0, 0.5, 1],
+  },
+} as const;
+const { viewBox, d, width, stops, offsets } = variants[variant];
+const [, , vw] = viewBox.split(" ").map(Number);
+const gradientId = `paint-stroke-${variant}`;
+---
+
+<div aria-hidden="true" data-variant={variant} class="paint-stroke pointer-events-none absolute inset-0 overflow-hidden">
+  <svg class="h-full w-full" viewBox={viewBox} preserveAspectRatio="xMidYMid slice" fill="none">
+    <defs>
+      <linearGradient id={gradientId} x1="0" y1="0" x2={vw} y2="0" gradientUnits="userSpaceOnUse">
+        {stops.map((color, i) => <stop offset={offsets[i]} stop-color={color} />)}
+      </linearGradient>
+    </defs>
+    <path class="paint-stroke__path" d={d} pathLength="1" stroke={`url(#${gradientId})`} stroke-width={width} stroke-linecap="round" />
+  </svg>
+</div>
+
+<script>
+  // 画面に入ったら is-drawn を付けて線を引く。一度引いたら見張りをやめる
+  const strokes = document.querySelectorAll<HTMLElement>(".paint-stroke");
+  const draw = (el: Element) => el.classList.add("is-drawn");
+  if ("IntersectionObserver" in window) {
+    strokes.forEach((stroke) => {
+      const threshold = stroke.dataset.variant === "business" ? 0.3 : 0.1;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+            draw(entry.target);
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold }
+      );
+      observer.observe(stroke);
+    });
+  } else {
+    strokes.forEach(draw);
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    /* スクリプトが動くときだけ、画面に入るまで線を隠す（端の丸が出ないよう、隙間を長めにとる） */
+    :global(.js) .paint-stroke__path {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+    }
+    :global(.js) .paint-stroke.is-drawn[data-variant="hero"] .paint-stroke__path {
+      animation: paint-draw-hero 0.7s linear 0.5s forwards;
+    }
+    :global(.js) .paint-stroke.is-drawn[data-variant="business"] .paint-stroke__path {
+      animation: paint-draw 1.5s linear forwards;
+    }
+    :global(.js) .paint-stroke.is-drawn[data-variant="page"] .paint-stroke__path {
+      animation: paint-draw 0.8s cubic-bezier(0.5, 0, 0.3, 1) 0.3s forwards;
+    }
+  }
+
+  @keyframes paint-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  /* 前半 60% の時間で 40% だけ引き、残りを一気に */
+  @keyframes paint-draw-hero {
+    60% {
+      stroke-dashoffset: 0.6;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
