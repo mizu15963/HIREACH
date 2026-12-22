@@ -1,5 +1,5 @@
 ---
-// トップ: キービジュアル → 事業内容 → 事業者概要 → お問い合わせ（仕様書 4章）
+// トップ: キービジュアル → 事業内容 → 会社概要 → お問い合わせ（仕様書 4章）
 import Layout from "@layouts/Layout.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import LinkButton from "@components/LinkButton.astro";
@@ -89,15 +89,15 @@ const { media, point } = BUSINESSES;
     </div>
   </section>
 
-  {/* 事業者概要（抜粋） */}
+  {/* 会社概要（抜粋） */}
   <section class="section-y" aria-labelledby="profile-title">
     <div class="container-site">
-      <SectionHeading ja="事業者概要" en="PROFILE" id="profile-title" />
+      <SectionHeading ja="会社概要" en="PROFILE" id="profile-title" />
       <div class="mx-auto mt-10 max-w-[800px] md:mt-14" data-reveal>
         <ProfileTable excerpt />
       </div>
       <div class="mt-10 text-center md:mt-14" data-reveal>
-        <LinkButton href="/profile/" variant="outline">事業者概要を見る</LinkButton>
+        <LinkButton href="/profile/" variant="outline">会社概要を見る</LinkButton>
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 // 構造化データ（JSON-LD。仕様: docs/site.md の「構造化データ」）
 import { SITE } from "@constants/index.ts";
 
-// TOP に置く WebSite と Organization（個人事業のため住所・設立日などは入れない）
+// TOP に置く WebSite と Organization（住所・設立日などは入れない）
 export const homeStructuredData = (site: URL) => [
   {
     "@context": "https://schema.org",
