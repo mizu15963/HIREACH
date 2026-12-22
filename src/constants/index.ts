@@ -51,7 +51,7 @@ export const PROFILE = {
   table: [
     { label: "商号", value: "合同会社エイチアイリーチ", excerpt: true },
     { label: "英文表記", value: "HI Reach LLC", excerpt: true },
-    // TODO(仕様): 設立日は確認中。決まったらここに「設立」の行を足す
+    { label: "設立", value: "2018年9月20日", excerpt: false },
     { label: "代表社員", value: "伊藤 颯汰", excerpt: true },
     { label: "本店所在地", value: "〒482-0042\n愛知県岩倉市中本町西出口49番地4 casita岩倉D", excerpt: false },
     { label: "事業内容", value: "Webメディア事業\nポイントサービス事業", excerpt: true },
