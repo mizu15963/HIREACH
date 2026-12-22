@@ -6,7 +6,6 @@
 
 - [ ] お問い合わせの受信先メールアドレス → microCMS の Webhook のメール通知に登録（コードには書かない）
 - [ ] 正式ロゴ（仕様書では HI Reach のロゴは仮素材。届いたら `public/images/logo-header.webp`・`logo.png`・favicon を差し替え）
-- [ ] ポイフォの公開状況 → 公開したら `BUSINESSES.point.released` を true にし、`url` と説明を更新
 - [ ] デジタルギフトの実際の審査要件（個人事業者でよいか、プライバシーポリシーが要るか等）。不足があれば追加
 
 ## 準備（ユーザー・本人が行う）

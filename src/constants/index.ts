@@ -37,11 +37,10 @@ export const BUSINESSES = {
     id: "point",
     title: "ポイントサービス事業",
     summary:
-      "ポイントサイト「ポイフォ（POIFO）」の企画・開発を進め、サポート付きのポイ活体験の提供を目指します。",
+      "ポイントサイト「ポイフォ（POIFO）」を企画・開発・運営し、サポート付きのポイ活体験を提供します。",
     // ポイフォの公開状況。false のあいだは「サービス準備中」と表示し、サイトへのリンクは出さない（仕様書 5章）
-    // TODO(仕様): 公開したら true にし、url・説明・サービス画像を更新する
-    released: false,
-    url: "",
+    released: true,
+    url: "https://poifo.com/",
   },
 } as const;
 
