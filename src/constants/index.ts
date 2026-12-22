@@ -4,7 +4,7 @@
 
 // サイト全体の設定
 export const SITE = {
-  // ブランド表記は「HI Reach」（R は大文字。支給ロゴに合わせる。2026-12-05 決定）。屋号は「エイチアイリーチ」
+  // ブランド表記は「HI Reach」（R は大文字。支給ロゴに合わせる。2026-12-05 決定）。商号は「合同会社エイチアイリーチ」
   name: "HI Reach",
   nameKana: "エイチアイリーチ",
   // <title> とOGPのサイト名
@@ -18,10 +18,10 @@ export const SITE = {
   themeColor: "#10243D",
 } as const;
 
-// ヘッダー・フッターのナビ（仕様書 3章: ロゴ／事業内容／事業者概要／お問い合わせ）
+// ヘッダー・フッターのナビ（仕様書 3章: ロゴ／事業内容／会社概要／お問い合わせ）
 export const NAV = [
   { href: "/business/", label: "事業内容" },
-  { href: "/profile/", label: "事業者概要" },
+  { href: "/profile/", label: "会社概要" },
   { href: "/contact/", label: "お問い合わせ" },
 ] as const;
 
@@ -45,14 +45,15 @@ export const BUSINESSES = {
   },
 } as const;
 
-// 事業者概要（/profile/ の表、TOP の抜粋）。仕様書 6章
-// 所在地は本人の正式住所（2026-12-05 受領）
+// 会社概要（/profile/ の表、TOP の抜粋）。仕様書 6章
+// 資本金・法人番号は載せない（クライアントの希望）
 export const PROFILE = {
   table: [
-    { label: "屋号", value: "エイチアイリーチ（HI Reach）", excerpt: true },
-    { label: "事業形態", value: "個人事業", excerpt: true },
-    { label: "事業者名", value: "伊藤颯汰", excerpt: true },
-    { label: "所在地", value: "〒482-0042\n愛知県岩倉市中本町西出口49番地4 casita岩倉D", excerpt: false },
+    { label: "商号", value: "合同会社エイチアイリーチ", excerpt: true },
+    { label: "英文表記", value: "HI Reach LLC", excerpt: true },
+    { label: "設立", value: "2018年9月20日", excerpt: false },
+    { label: "代表社員", value: "伊藤 颯汰", excerpt: true },
+    { label: "本店所在地", value: "〒482-0042\n愛知県岩倉市中本町西出口49番地4 casita岩倉D", excerpt: false },
     { label: "事業内容", value: "Webメディア事業\nポイントサービス事業", excerpt: true },
     { label: "お問い合わせ", value: "お問い合わせフォーム", href: "/contact/", excerpt: false },
   ],

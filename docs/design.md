@@ -61,7 +61,7 @@
 | `PageHeader` | 下層ページの淡いティールの見出し帯 |
 | `Diagonals` | 斜めのグラフィック（見出し・帯の背景の薄い飾り）。CSS で描く |
 | `PaintStroke` | ペンキで描くような太いライン（`hero` / `business` / `page`） |
-| `ProfileTable` | 事業者概要の表（`excerpt` でトップ用の抜粋） |
+| `ProfileTable` | 会社概要の表（`excerpt` でトップ用の抜粋） |
 | `LinkButton` | ボタン（primary / outline / white） |
 | `ContactBand` | お問い合わせ帯（ティールのグラデーション） |
 | `ImagePlaceholder` | 写真の仮置き（今は未使用。画像が届く前の仮置きに使う） |
